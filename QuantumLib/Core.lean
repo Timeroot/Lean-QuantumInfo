@@ -8,6 +8,7 @@ import QuantumLib.Core.ForMathlib.Exponential
 import QuantumLib.Core.ForMathlib.Cartan
 import QuantumLib.Core.Gates.DSL
 import QuantumLib.Core.Gates.Decompositions
+import QuantumLib.Core.Channels.Isometry
 import QuantumLib.Core.QECC.Defs
 import QuantumLib.Core.QECC.Stabilizer
 import QuantumLib.Core.QECC.Pauli
