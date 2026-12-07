@@ -26,3 +26,19 @@ The adjacent README and license are the original upstream documents.
 | `QuantumLib/QIT/Util/Order/Majorization.lean` | `QuantumLib/Core/ForMathlib/Order/Majorization.lean` |
 | `QuantumLib/QIT/Util/RpowOperatorConvex.lean` | `QuantumLib/Core/ForMathlib/RpowOperatorConvex.lean` |
 | `QuantumLib/QIT/Util/Wires.lean` | `QuantumLib/Core/ForMathlib/Wires.lean` |
+
+## Channels shared with Core and physlib
+
+Two of Lean-QIT's channels are ones that Core and physlib also define:
+
+| Lean-QIT | Equal to |
+| --- | --- |
+| `CPTPOp.ofReferenceIsometry V` | `QuantumLib.CPTPOp.ofIsometry V.matrix V.isometry`, from `QuantumLib/Core/Channels/Isometry.lean` |
+| `CPTPOp.reindex e` | physlib's `CPTPOp.ofEquiv e` |
+
+The equalities are the theorems `CPTPOp.ofReferenceIsometry_eq_ofIsometry` and
+`CPTPOp.reindex_eq_ofEquiv`; rewriting with them makes the lemmas of Core and physlib about
+isometry and relabelling channels (`unIsometry_comp_ofIsometry`, `ofEquiv_symm_comp`, ...)
+available for Lean-QIT's channels. The Lean-QIT definitions themselves are unchanged: its FQSW
+proofs rely on `reindex e` and `ofReferenceIsometry (ReferenceIsometry.ofEquiv e)` unfolding to
+the same term, which defining them through Core's and physlib's Kraus-form channels would break.

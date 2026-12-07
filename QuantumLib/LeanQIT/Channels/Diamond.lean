@@ -12,6 +12,7 @@ public import QuantumLib.LeanQIT.Util.SDP.HermitianPSDTraceDuality
 public import QuantumLib.LeanQIT.States.TraceNorm.PositivePart
 public import QuantumLib.LeanQIT.States.TraceNorm.Variational
 public import QuantumLib.Core.ForMathlib.BlockMatrix
+public import QuantumLib.Core.Channels.Isometry
 
 /-!
 # Source-shaped diamond trace distance for finite channels
@@ -1678,6 +1679,13 @@ theorem ofReferenceIsometry_map (V : ReferenceIsometry a b) :
     (CPTPOp.ofReferenceIsometry V).map = MatrixMap.ofReferenceIsometry V := by
   simp [ofReferenceIsometry]
 
+/-- The channel of a reference isometry is Core's isometry channel of its matrix. -/
+theorem ofReferenceIsometry_eq_ofIsometry (V : ReferenceIsometry a b) :
+    ofReferenceIsometry V = QuantumLib.CPTPOp.ofIsometry V.matrix V.isometry :=
+  CPTPOp.ext_map <| LinearMap.ext fun X => by
+    rw [ofReferenceIsometry_map, QuantumLib.CPTPOp.ofIsometry_map,
+      MatrixMap.ofReferenceIsometry_apply]
+
 /-- Applying a reference isometry on the left tensor factor to a product with the
 identity channel acts by `ReferenceIsometry.applyMatrix`. -/
 theorem ofReferenceIsometry_prod_id_applyState_matrix
@@ -1745,6 +1753,12 @@ theorem reindex_map (e : a ≃ b) (X : CMatrix a) :
       simp [hj]
     simp [hne]
   · simp
+
+/-- Relabelling is physlib's relabelling channel `CPTPOp.ofEquiv`. -/
+theorem reindex_eq_ofEquiv (e : a ≃ b) : reindex e = CPTPOp.ofEquiv e :=
+  CPTPOp.ext_map <| LinearMap.ext fun X => by
+    rw [reindex_map, CPTPOp.ofEquiv_map]
+    rfl
 
 /-- Relabelling sends matrix units to matrix units. -/
 theorem reindex_map_single (e : a ≃ b) (i j : a) :
