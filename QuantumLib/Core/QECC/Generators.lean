@@ -3,7 +3,10 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.StabilizerFacts
+
+module
+
+public import QuantumLib.Core.QECC.StabilizerFacts
 
 /-!
 # Stabilizer groups presented by generators
@@ -26,6 +29,8 @@ The product is taken over `List.finRange m` rather than as a `Finset.prod`, both
 is not commutative (so `∏` is unavailable) and because `List.prod` evaluates — the concrete codes in
 `QECC.Codes` discharge their `distance` obligations by `decide`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 namespace QuantumLib

@@ -3,9 +3,12 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.StabilizerFacts
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+
+module
+
+public import QuantumLib.Core.QECC.StabilizerFacts
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 /-!
 # Transversal gates and the Eastin–Knill theorem
@@ -14,6 +17,8 @@ A **transversal** unitary is a tensor product of single-qubit unitaries. Such ga
 "cheap" fault-tolerant operations. The **Eastin–Knill theorem** says no nontrivial code admits a
 *universal* set of transversal logical gates.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 namespace QuantumLib

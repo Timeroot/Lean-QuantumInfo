@@ -3,9 +3,12 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.Codes
-import QuantumLib.Core.QECC.Concatenation
-import QuantumLib.Core.QECC.StabilizerCorrection
+
+module
+
+public import QuantumLib.Core.QECC.Codes
+public import QuantumLib.Core.QECC.Concatenation
+public import QuantumLib.Core.QECC.StabilizerCorrection
 
 /-!
 # Concatenation multiplies the distance
@@ -32,6 +35,8 @@ worse in each code: `⌊(d₁-1)/2⌋` and `⌊(d₂-1)/2⌋` compose into
 * `StabGroup.exists_steane_concat_correctsLocatedErrors` — two levels of the Steane code: a
   `49`-qubit code correcting located errors on any `8` qubits.
 -/
+
+@[expose] public section
 
 namespace QuantumLib
 namespace PauliOp

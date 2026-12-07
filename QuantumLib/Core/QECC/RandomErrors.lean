@@ -3,14 +3,17 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
+
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Independent random error patterns
@@ -32,6 +35,8 @@ An error pattern is a function `f : ι → Bool`, and `patWeight p f` is its pro
   bad blocks is an independent pattern on `A` with parameter `blockFailProb B t p`;
 * `RandomErrors.blockFailProb_le` — the union bound `blockFailProb B t p ≤ C(|B|, t+1) · p^(t+1)`.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -3,7 +3,10 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.Channels.Isometry
+
+module
+
+public import QuantumLib.Core.Channels.Isometry
 
 /-!
 # Quantum error-correcting codes
@@ -47,6 +50,8 @@ The generality (arbitrary CPTP encoders/decoders, and general finite Hilbert spa
 `i`-indexed physical space `i → d2` requires `[DecidableEq i]` for its `Fintype`/`DecidableEq`
 instances, so `QECC` carries that instance in addition to the ones on `d1`, `i`, and `d2`.
 -/
+
+@[expose] public section
 
 open scoped Matrix
 

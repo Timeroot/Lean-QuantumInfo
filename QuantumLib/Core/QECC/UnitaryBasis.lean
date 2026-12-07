@@ -3,8 +3,11 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import Mathlib.LinearAlgebra.Matrix.Permutation
-import QuantumInfo.ForMathlib.HermitianMat.Unitary
+
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Permutation
+public import QuantumInfo.ForMathlib.HermitianMat.Unitary
 
 /-!
 # A finite family of unitaries spanning all matrices
@@ -22,6 +25,8 @@ of qudits, however continuous, is a linear combination of unitary errors acting 
 * `unitaryBasis` — the family, valued in the unitary group;
 * `exists_unitaryBasis_expansion` — every matrix is a linear combination of it.
 -/
+
+@[expose] public section
 
 open scoped Matrix
 

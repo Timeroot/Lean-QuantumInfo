@@ -3,9 +3,12 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.Transversal
-import QuantumLib.Core.QECC.PauliDiscretization
-import QuantumLib.Core.ForMathlib.Cartan
+
+module
+
+public import QuantumLib.Core.QECC.Transversal
+public import QuantumLib.Core.QECC.PauliDiscretization
+public import QuantumLib.Core.ForMathlib.Cartan
 
 /-!
 # The group of code-preserving transversal gates
@@ -37,6 +40,8 @@ unconditionally for every code of distance at least two.
   group;
 * `QuantumLib.PauliOp.StabGroup.eastin_knill` — the Eastin–Knill theorem, unconditionally.
 -/
+
+@[expose] public section
 
 open scoped Matrix Matrix.Norms.L2Operator
 open NormedSpace

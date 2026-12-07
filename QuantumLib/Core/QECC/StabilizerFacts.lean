@@ -3,7 +3,10 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.PauliFacts
+
+module
+
+public import QuantumLib.Core.QECC.PauliFacts
 
 /-!
 # Error-correction theory of stabilizer codes
@@ -11,6 +14,8 @@ import QuantumLib.Core.QECC.PauliFacts
 Detection, correction, distance, degeneracy, syndromes, and the Knill–Laflamme conditions,
 stated on the faithful `StabGroup` model.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 namespace QuantumLib

@@ -3,7 +3,10 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.Stabilizer
+
+module
+
+public import QuantumLib.Core.QECC.Stabilizer
 
 /-!
 # The n-qubit Pauli group (faithful model)
@@ -11,6 +14,8 @@ import QuantumLib.Core.QECC.Stabilizer
 `PauliOp n` is `iᵏ XˣZᶻ`; it forms a group and represents faithfully as unitary matrices via
 `pauliOp` (reusing `pauliOp_mul`). A stabilizer is then an honest `-I`-free abelian subgroup.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 namespace QuantumLib

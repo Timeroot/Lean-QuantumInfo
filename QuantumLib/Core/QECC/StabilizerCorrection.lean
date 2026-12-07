@@ -3,9 +3,12 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.PauliDiscretization
-import QuantumLib.Core.QECC.StabilizerFacts
-import QuantumLib.Core.QECC.KnillLaflamme
+
+module
+
+public import QuantumLib.Core.QECC.PauliDiscretization
+public import QuantumLib.Core.QECC.StabilizerFacts
+public import QuantumLib.Core.QECC.KnillLaflamme
 
 /-!
 # Stabilizer codes correct errors
@@ -19,6 +22,8 @@ Combined with the discretisation of errors into Paulis, `QECC.errMat_mem_span_pa
 correction of *arbitrary* errors on at most `t` qubits: a stabilizer code of distance `d > 2t` is a
 `QECC` which `CorrectsChannelErrors t`, and hence also `CorrectsErrors t` and `Decodes`.
 -/
+
+@[expose] public section
 
 open scoped Matrix
 

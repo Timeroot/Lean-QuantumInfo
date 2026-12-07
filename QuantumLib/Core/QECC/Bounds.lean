@@ -3,8 +3,11 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.StabilizerFacts
-import QuantumLib.Core.QECC.Isotropic
+
+module
+
+public import QuantumLib.Core.QECC.StabilizerFacts
+public import QuantumLib.Core.QECC.Isotropic
 
 /-!
 # Bounds on stabilizer code parameters
@@ -12,6 +15,8 @@ import QuantumLib.Core.QECC.Isotropic
 Quantum Singleton (already in `StabilizerGroup`), quantum Hamming, and Gilbert–Varshamov bounds,
 plus the rate form of Singleton.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

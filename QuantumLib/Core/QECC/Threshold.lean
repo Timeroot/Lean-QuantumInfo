@@ -3,8 +3,11 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.Concatenation
-import QuantumLib.Core.QECC.RandomErrors
+
+module
+
+public import QuantumLib.Core.QECC.Concatenation
+public import QuantumLib.Core.QECC.RandomErrors
 
 /-!
 # Iterated concatenation and the threshold theorem
@@ -36,6 +39,8 @@ failure probability is suppressed doubly exponentially, like `(C(m,t+1)·p^t) ^ 
 * `QECC.exists_level_patProb_lt` — below the threshold, the failure probability can be made
   smaller than any positive `ε` by taking enough levels.
 -/
+
+@[expose] public section
 
 namespace QuantumLib
 namespace QECC

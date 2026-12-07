@@ -3,7 +3,10 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumInfo.States.Pure.Qubit
+
+module
+
+public import QuantumInfo.States.Pure.Qubit
 
 /-!
 # A QASM-style DSL for qubit circuits
@@ -49,6 +52,8 @@ Supported statements:
 Out-of-range indices, unknown gates/registers, wrong arities, and a qubit used twice
 in one gate are all reported as elaboration errors.
 -/
+
+@[expose] public section
 
 namespace QuantumLib.Gates
 
@@ -176,7 +181,7 @@ syntax ident qasmRef,+ : qasmStmt
 syntax (name := qasmBlock) "qasm%" "{" (qasmStmt ";")* "}" : term
 
 /-- Map a gate name to (its defining constant, its arity). -/
-private def gateInfo : String → Option (Name × Nat)
+private meta def gateInfo : String → Option (Name × Nat)
   | "x" => some (``gX, 1)
   | "y" => some (``gY, 1)
   | "z" => some (``gZ, 1)
@@ -189,7 +194,7 @@ private def gateInfo : String → Option (Name × Nat)
   | _ => none
 
 /-- Turn the parsed statements into the list-of-unitaries term. -/
-private def expandQasm (stmts : Array (TSyntax `qasmStmt)) : MacroM Term := do
+private meta def expandQasm (stmts : Array (TSyntax `qasmStmt)) : MacroM Term := do
   -- Find the (unique) register declaration.
   let mut reg? : Option (Name × Nat) := none
   let mut gateStmts : Array (TSyntax `qasmStmt) := #[]

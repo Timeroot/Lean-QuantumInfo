@@ -3,8 +3,11 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.PiKron
-import QuantumLib.Core.QECC.StabilizerGroup
+
+module
+
+public import QuantumLib.Core.QECC.PiKron
+public import QuantumLib.Core.QECC.StabilizerGroup
 
 /-!
 # Discretisation of errors into Pauli operators
@@ -25,6 +28,8 @@ The two ingredients are that the four single-qubit Paulis span the `2 × 2` matr
 * `QuantumLib.QECC.errMat_mem_span_pauli` — an arbitrary error supported on `S` lies in the span of
   the Pauli operators of weight at most `S.card`.
 -/
+
+@[expose] public section
 
 open scoped Matrix
 

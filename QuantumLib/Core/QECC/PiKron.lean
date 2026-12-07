@@ -3,7 +3,10 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.Defs
+
+module
+
+public import QuantumLib.Core.QECC.Defs
 
 /-!
 # Kronecker products over a Pi-indexed register
@@ -27,6 +30,8 @@ products of the Kraus operators of the factors.
   `QECC.exists_piKron_discardKraus_conjTranspose_mul`, which exhibits their products as operators
   acting only on the erased qudits.
 -/
+
+@[expose] public section
 
 open scoped Matrix
 

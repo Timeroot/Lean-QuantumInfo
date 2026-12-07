@@ -3,8 +3,11 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.CSS
-import QuantumLib.Core.QECC.PauliDiscretization
+
+module
+
+public import QuantumLib.Core.QECC.CSS
+public import QuantumLib.Core.QECC.PauliDiscretization
 
 /-!
 # The transversal CNOT of a CSS code
@@ -36,6 +39,8 @@ logical action on the logical Pauli group is that of CNOT.
   onto the two-block code space of a CSS code.
 -/
 
+@[expose] public section
+
 open scoped BigOperators Matrix Kronecker
 
 namespace QuantumLib
@@ -55,7 +60,7 @@ def cnotSiteEquiv : (ZMod 2 × ZMod 2) ≃ (ZMod 2 × ZMod 2) where
     cnotSiteEquiv p = (p.1, p.1 + p.2) := rfl
 
 /-- The permutation matrix of a permutation of basis states. -/
-private def permMat {α : Type*} [DecidableEq α] (e : α ≃ α) : Matrix α α ℂ :=
+def permMat {α : Type*} [DecidableEq α] (e : α ≃ α) : Matrix α α ℂ :=
   Matrix.of fun p q => if p = e q then 1 else 0
 
 private theorem permMat_mem_unitaryGroup {α : Type*} [Fintype α] [DecidableEq α] (e : α ≃ α) :

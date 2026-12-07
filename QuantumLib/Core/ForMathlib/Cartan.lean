@@ -3,11 +3,14 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.ForMathlib.Exponential
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.Sequences
+
+module
+
+public import QuantumLib.Core.ForMathlib.Exponential
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.Sequences
 
 /-!
 # Cartan's closed subgroup theorem
@@ -38,6 +41,8 @@ many left translates `f · exp (expTangent H)`, one for each connected component
 * `IsMulSubgroup.exists_exp_eq_of_mem_ball` — Cartan's theorem, local form;
 * `IsMulSubgroup.exists_finset_mul_exp` — Cartan's theorem for a compact group, global form.
 -/
+
+@[expose] public section
 
 open Filter Metric NormedSpace Set
 open scoped Topology

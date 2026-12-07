@@ -3,8 +3,11 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.Pauli
-import Mathlib.Analysis.Matrix.Spectrum
+
+module
+
+public import QuantumLib.Core.QECC.Pauli
+public import Mathlib.Analysis.Matrix.Spectrum
 
 /-!
 # Stabilizer codes, faithfully (as `-I`-free abelian Pauli subgroups)
@@ -18,6 +21,8 @@ the code space, and `dim (codeSpace S) = 2ⁿ / |S|`.
 
 This file sets up those definitions and the key theorems.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open Classical

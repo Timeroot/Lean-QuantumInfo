@@ -3,9 +3,12 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.SpecialFunctions.Exponential
+
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
 # The exponential over a real Banach algebra, and the Lie product formula
@@ -30,6 +33,8 @@ value and derivative at `0`; the two are compared through the telescoping bound
 * `NormedSpace.tendsto_pow_inv_of_hasDerivAt`, `NormedSpace.tendsto_exp_smul_mul_exp_smul_pow` —
   the Lie product formula.
 -/
+
+@[expose] public section
 
 open Filter Metric NormedSpace Set
 open scoped Topology

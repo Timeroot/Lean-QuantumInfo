@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mattias Ehatamm, Runzhou Tao
 -/
 
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.InformationTheory.Hamming
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.InformationTheory.Hamming
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Row spaces and kernels over `ZMod 2`
@@ -17,6 +19,8 @@ the distance of a CSS code. The main results are that a vector lies outside the 
 when some kernel vector detects it, and that a matrix whose rows are independent and orthogonal to
 another matrix of complementary rank spans its whole kernel.
 -/
+
+@[expose] public section
 
 namespace QuantumLib
 

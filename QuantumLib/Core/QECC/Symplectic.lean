@@ -3,7 +3,10 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.Generators
+
+module
+
+public import QuantumLib.Core.QECC.Generators
 
 /-!
 # The symplectic picture of a stabilizer code
@@ -19,6 +22,8 @@ with the symplectic orthogonal complement. The payoff is
 `QuantumLib.PauliOp.StabGroup.rank_ge_of_disjoint`, the counting inequality behind the quantum
 Singleton bound.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open Module

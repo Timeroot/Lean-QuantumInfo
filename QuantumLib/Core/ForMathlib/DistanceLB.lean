@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eashan Hatti
 -/
 
-import QuantumLib.Core.ForMathlib.RowspaceKernel
+module
+
+public import QuantumLib.Core.ForMathlib.RowspaceKernel
 
 /-!
 # Distance lower bounds from disjoint cuts
@@ -13,6 +15,8 @@ If a vector has odd weight on each of `m` disjoint sets, its Hamming weight is a
 gives the standard combinatorial lower bound on the minimum weight of an undetectable error, which
 `Examples/Planar.lean` and `Examples/Toric.lean` use to bound the distance of the surface codes.
 -/
+
+@[expose] public section
 
 open Finset
 

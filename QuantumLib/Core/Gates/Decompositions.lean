@@ -3,7 +3,10 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.Gates.DSL
+
+module
+
+public import QuantumLib.Core.Gates.DSL
 
 /-!
 # Gate decompositions
@@ -38,6 +41,8 @@ infeasible, and the underlying identity is a phase-polynomial fact with no algeb
 shortcut in the current library. The machinery here (`toProd`-style bridges plus
 `embedGate_apply`) is what a dedicated 3-qubit effort would build on.
 -/
+
+@[expose] public section
 
 namespace QuantumLib.Gates
 

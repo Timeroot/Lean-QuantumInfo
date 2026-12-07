@@ -3,9 +3,12 @@ Copyright (c) 2026 Alex Meiburg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alex Meiburg
 -/
-import QuantumLib.Core.QECC.Defs
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.Matrix.PosDef
+
+module
+
+public import QuantumLib.Core.QECC.Defs
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.Matrix.PosDef
 
 /-!
 # The Knill–Laflamme theorem
@@ -15,6 +18,8 @@ The fundamental theorem of quantum error correction: a code space, given by an e
 the **Knill–Laflamme conditions**
 `Wᴴ (E a)ᴴ (E b) W = c a b • 1`.
 -/
+
+@[expose] public section
 
 open scoped Matrix ComplexOrder
 
