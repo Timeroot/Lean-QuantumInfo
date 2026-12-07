@@ -1,51 +1,52 @@
-import Verso
-import VersoManual
-import VersoBlueprint
+/-
+Copyright (c) 2026 The Clifford Project authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Māris Ozols, Carli Bruinsma
+-/
+module
 
+public import Mathlib.Algebra.Group.Subgroup.Defs
+public import QuantumLib.CliffordProject.Chapters.Displacement
 
-import Mathlib.Algebra.Group.Subgroup.Defs
+/-!
+# Clifford group
 
-import CliffordProject.LaTeXMacros
-import CliffordProject.Authors
-import CliffordProject.Bibliography
-import CliffordProject.Chapters.Displacement
+This chapter of the Clifford project blueprint was converted from Verso: its items, with their
+natural-language statements and proofs, are module documentation next to the Lean code.
 
-open Verso.Genre
-open Verso.Genre.Manual
-open Informal
-
-#doc (Manual) "Clifford group" =>
-
-:::group "Clifford_core"
+**Blueprint group `Clifford_core`.**
 Definition of the Clifford group.
-:::
 
 Clifford group is defined as the normalizer of the Pauli group.
-Here we assume that $`d ≥ 1`.
+Here we assume that $d ≥ 1$.
 
-:::definition "Clifford_group" (parent := "Clifford_core") (effort := "medium") (owner := "Maris_Ozols")
-The *Clifford group* $`\Cliff(d)` consists of all $`d × d` unitaries $`U` such that
-$$`U \GP(d) U^† = \GP(d),`
-i.e., it is the _normalizer_ of the Generalized Pauli group $`\GP(d)`, see {uses "Pauli_group"}[].
-:::
+**Definition `Clifford_group`** (owner: Māris Ozols).
+The *Clifford group* $\Cliff(d)$ consists of all $d × d$ unitaries $U$ such that
+$$U \GP(d) U^† = \GP(d),$$
+i.e., it is the _normalizer_ of the Generalized Pauli group $\GP(d)$, see `pauliGroup`.
+-/
 
-```lean "Clifford_group"
+@[expose] public section
+
+open MatrixAlgebraTools
+
+namespace CliffordProject
+
 def cliffordGroup (d : ℕ) [NeZero d] :=
   Subgroup.normalizer (pauliGroup d).carrier
-```
 
-Note that according to this definition the Clifford group is infinite since $`U ∈ \Cliff(d)` implies that $`e^{i \varphi} U ∈ \Cliff(d)` for all $`\varphi ∈ ℝ`.
-To get a finite group we need to mod out the center of $`\Cliff(d)` which consists of all $`e^{i\varphi} I` where $`\varphi ∈ ℝ`.
+/-!
+Note that according to this definition the Clifford group is infinite since $U ∈ \Cliff(d)$ implies that $e^{i \varphi} U ∈ \Cliff(d)$ for all $\varphi ∈ ℝ$.
+To get a finite group we need to mod out the center of $\Cliff(d)$ which consists of all $e^{i\varphi} I$ where $\varphi ∈ ℝ$.
 
 The following lemma gives a slightly more explicit description of how Clifford group elements act on displacement operators under conjugation.
 
-:::lemma_ "Clifford_group_action" (parent := "Clifford_core") (effort := "medium") (owner := "Maris_Ozols")
-For each Clifford unitary $`U ∈ \Cliff(d)` (see {uses "Clifford_group"}[]) there exist functions $`f: ℤ_d^2 → ℤ_d^2` and $`g: ℤ_d^2 → ℝ` such that
-$$`U D_\p U^† = e^{i g(\p)} D_{f(\p)}`
-for all $`\p ∈ ℤ_d^2`.
-:::
+**Lemma `Clifford_group_action`** (owner: Māris Ozols).
+For each Clifford unitary $U ∈ \Cliff(d)$ (see `cliffordGroup`) there exist functions $f: ℤ_d^2 → ℤ_d^2$ and $g: ℤ_d^2 → ℝ$ such that
+$$U D_\p U^† = e^{i g(\p)} D_{f(\p)}$$
+for all $\p ∈ ℤ_d^2$.
+-/
 
-```lean "Clifford_group_action"
 lemma cliffordGroupAction (d : ℕ) [NeZero d]
   (U : Matrix.unitaryGroup (ZMod d) ℂ)
   (hU : U ∈ cliffordGroup d)
@@ -116,4 +117,4 @@ lemma cliffordGroupAction (d : ℕ) [NeZero d]
   rw [horrible_casting_situation]
   -/
 
-```
+end CliffordProject
