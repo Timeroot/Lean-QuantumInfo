@@ -95,7 +95,7 @@ theorem MatrixMap.of_kraus_single_apply {A B κ : Type*} [Fintype A] [DecidableE
     [Fintype κ] (M : κ → Matrix B A ℂ) (a a' : A) (b b' : B) :
     MatrixMap.of_kraus M M (Matrix.single a a' (1 : ℂ)) b b'
       = ∑ k, M k b a * (starRingEnd ℂ) (M k b' a') := by
-  rw [CPTPOp.of_kraus_apply, Matrix.sum_apply]
+  rw [MatrixMap.of_kraus_apply, Matrix.sum_apply]
   refine Finset.sum_congr rfl fun k _ => ?_
   simp [Matrix.mul_apply, Matrix.single_apply, Matrix.conjTranspose_apply, ite_and,
     Finset.sum_ite_eq]
@@ -142,14 +142,14 @@ theorem MatrixMap.of_kraus_unique {κ : Type*} [Fintype κ] [Unique κ] (X : Mat
     MatrixMap.of_kraus (fun _ : κ => X) (fun _ => X)
       = MatrixMap.of_kraus (fun _ : Unit => X) (fun _ => X) := by
   refine LinearMap.ext fun Y => ?_
-  rw [CPTPOp.of_kraus_apply, CPTPOp.of_kraus_apply, Fintype.sum_unique, Fintype.sum_unique]
+  rw [MatrixMap.of_kraus_apply, MatrixMap.of_kraus_apply, Fintype.sum_unique, Fintype.sum_unique]
 
 /-- The identity channel, presented by the single Kraus operator `1`. -/
 theorem CPTPOp.id_map_eq_of_kraus_one :
     (CPTPOp.id : CPTPMap A A).map
       = MatrixMap.of_kraus (fun _ : Unit => (1 : Matrix A A ℂ)) (fun _ => 1) := by
   refine LinearMap.ext fun X => ?_
-  rw [CPTPOp.of_kraus_apply]
+  rw [MatrixMap.of_kraus_apply]
   simp
 
 /-- A unitary channel, presented by its single Kraus operator. -/
@@ -158,7 +158,7 @@ theorem CPTPOp.ofUnitary_map_eq_of_kraus (U : 𝐔[A]) :
       = MatrixMap.of_kraus (fun _ : Unit => (U : Matrix A A ℂ)) (fun _ => (U : Matrix A A ℂ)) := by
   rw [CPTPOp.ofUnitary_map]
   refine LinearMap.ext fun X => ?_
-  rw [CPTPOp.of_kraus_apply]
+  rw [MatrixMap.of_kraus_apply]
   simp
 
 end single
@@ -276,9 +276,9 @@ theorem exists_kraus_channelError (S : Finset i) (Λ : i → CPTPMap d2 d2)
       (if q ∈ S then Λ q else CPTPOp.id).map = MatrixMap.of_kraus (K q) (K q) := by
     intro q
     refine LinearMap.ext fun X => ?_
-    rw [CPTPOp.of_kraus_apply, Fintype.sum_option]
+    rw [MatrixMap.of_kraus_apply, Fintype.sum_option]
     by_cases hq : q ∈ S
-    · rw [if_pos hq, hN q, CPTPOp.of_kraus_apply]
+    · rw [if_pos hq, hN q, MatrixMap.of_kraus_apply]
       simp [hK, hq]
     · rw [if_neg hq]
       simp [hK, hq]
@@ -332,7 +332,7 @@ theorem discard_map (S : Finset i) :
       = MatrixMap.of_kraus (discardKraus S) (discardKraus S) := by
   refine LinearMap.ext fun X => ?_
   ext u u'
-  rw [CPTPOp.of_kraus_apply, Matrix.sum_apply]
+  rw [MatrixMap.of_kraus_apply, Matrix.sum_apply]
   have hrhs : ∀ s : {q : i // q ∈ S} → d2,
       (discardKraus S s * X * (discardKraus S s)ᴴ) u u'
         = X ((splitEquiv S).symm (s, u)) ((splitEquiv S).symm (s, u')) := by

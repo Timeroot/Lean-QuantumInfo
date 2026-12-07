@@ -141,7 +141,7 @@ theorem isKnillLaflamme_of_recovery [Nonempty K] {W : Matrix H K ℂ} (hW : Wᴴ
     have h1 : R.map (N.map ((CPTPOp.ofIsometry W hW).map X)) = X := by
       simpa only [CPTPOp.compose_map, CPTPOp.id_map, LinearMap.comp_apply, LinearMap.id_apply]
         using congrArg (fun Λ : CPTPMap K K => Λ.map X) hR
-    rw [CPTPOp.ofIsometry_map, hN, CPTPOp.of_kraus_apply, hM', CPTPOp.of_kraus_apply] at h1
+    rw [CPTPOp.ofIsometry_map, hN, MatrixMap.of_kraus_apply, hM', MatrixMap.of_kraus_apply] at h1
     conv_rhs => rw [← h1]
     rw [Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -207,8 +207,8 @@ theorem exists_scalar_of_recovery_two_unitaries [Nonempty K] {W : Matrix H K ℂ
         using congrArg (fun Λ : CPTPMap K K => Λ.map Z) h₂
     have hsplit : ∀ M : Matrix H H ℂ, N.map M = (2 : ℂ)⁻¹ • N₁.map M + (2 : ℂ)⁻¹ • N₂.map M := by
       intro M
-      rw [hNmap, CPTPOp.of_kraus_apply, Fintype.sum_bool, hN₁, hN₂, CPTPOp.of_kraus_apply,
-        CPTPOp.of_kraus_apply]
+      rw [hNmap, MatrixMap.of_kraus_apply, Fintype.sum_bool, hN₁, hN₂, MatrixMap.of_kraus_apply,
+        MatrixMap.of_kraus_apply]
       simp only [hEdef, cond_true, cond_false, Fintype.sum_unique, Matrix.smul_mul,
         Matrix.mul_smul, Matrix.conjTranspose_smul, smul_smul, hrs, hrr]
     rw [hsplit, map_add, map_smul, map_smul, e₁, e₂, ← add_smul,
@@ -450,14 +450,14 @@ theorem exists_recovery_bilinear [Nonempty K] {W : Matrix H K ℂ}
           = Q * (∑ x : H2, Matrix.single x x (1 : ℂ)) * Q := by
             rw [Matrix.mul_sum, Matrix.sum_mul]
             exact Finset.sum_congr rfl fun x _ => hterm x
-        _ = Q := by rw [CPTPOp.sum_single_diag, Matrix.mul_one, hQQ]
+        _ = Q := by rw [Matrix.sum_single_one, Matrix.mul_one, hQQ]
     rw [h1, h2, hQdef]
     abel
   refine ⟨CPTPOp.of_kraus_CPTPMap RK hRKTP, fun a b X => ?_⟩
   rw [CPTPOp.map_of_kraus_CPTPMap]
   have hY : E a * (W * X * Wᴴ) * (E b)ᴴ = (E a * W) * X * (E b * W)ᴴ := by
     simp [Matrix.conjTranspose_mul, Matrix.mul_assoc]
-  rw [hY, CPTPOp.of_kraus_apply, Fintype.sum_sum_type]
+  rw [hY, MatrixMap.of_kraus_apply, Fintype.sum_sum_type]
   have hjunk : ∑ x : H2, RK (Sum.inr x) * ((E a * W) * X * (E b * W)ᴴ) * (RK (Sum.inr x))ᴴ = 0 := by
     refine Finset.sum_eq_zero fun x _ => ?_
     have h0 : RK (Sum.inr x) * ((E a * W) * X * (E b * W)ᴴ) = 0 := by
@@ -516,7 +516,7 @@ theorem exists_recovery_span [Nonempty K] {W : Matrix H K ℂ} (hW : Wᴴ * W = 
   intro ι' _ E' N hspan hN
   refine CPTPOp.ext_map (ι := K) (κ := K) (LinearMap.ext fun X => ?_)
   simp only [CPTPOp.compose_map, CPTPOp.id_map, LinearMap.comp_apply, LinearMap.id_apply]
-  rw [CPTPOp.ofIsometry_map, hN, CPTPOp.of_kraus_apply]
+  rw [CPTPOp.ofIsometry_map, hN, MatrixMap.of_kraus_apply]
   choose μ hμ using fun b => (Submodule.mem_span_range_iff_exists_fun ℂ).mp (hspan b)
   have hTP : ∑ b, (E' b)ᴴ * E' b = 1 := Kraus.sum_conjTranspose_mul_self E' (hN ▸ N.map_TP)
   -- the total weight of the Knill–Laflamme coefficients is fixed by trace preservation

@@ -73,12 +73,6 @@ theorem ofEquiv_comp_symm (e : a ≃ b) :
 
 /-! ### Channels from isometries -/
 
-omit [DecidableEq a] [Fintype b] [DecidableEq b] in
-/-- Applying a channel given by Kraus operators. -/
-theorem of_kraus_apply {κ : Type*} [Fintype κ] (M : κ → Matrix b a ℂ) (X : Matrix a a ℂ) :
-    MatrixMap.of_kraus M M X = ∑ k, M k * X * (M k).conjTranspose := by
-  simp [MatrixMap.of_kraus]
-
 /-- The channel `ρ ↦ W ρ Wᴴ` of an isometry `W : Matrix b a ℂ` (`Wᴴ W = 1`). It embeds the space
 `a` into the subspace of `b` spanned by the columns of `W`. -/
 noncomputable def ofIsometry (W : Matrix b a ℂ) (hW : W.conjTranspose * W = 1) : CPTPMap a b :=
@@ -86,7 +80,7 @@ noncomputable def ofIsometry (W : Matrix b a ℂ) (hW : W.conjTranspose * W = 1)
 
 theorem ofIsometry_map (W : Matrix b a ℂ) (hW : W.conjTranspose * W = 1) (X : Matrix a a ℂ) :
     (ofIsometry W hW).map X = W * X * W.conjTranspose := by
-  rw [ofIsometry, CPTPOp.map_of_kraus_CPTPMap, of_kraus_apply]
+  rw [ofIsometry, CPTPOp.map_of_kraus_CPTPMap, MatrixMap.of_kraus_apply]
   simp
 
 /-- The Kraus operators of `unIsometry`: the adjoint `Wᴴ` of the isometry, together with one
@@ -94,16 +88,6 @@ operator per basis vector that dumps the part orthogonal to the range of `W` ont
 noncomputable def unIsometryKraus (W : Matrix b a ℂ) (a₀ : a) : Option b → Matrix a b ℂ :=
   fun k => k.elim W.conjTranspose
     fun x => Matrix.single a₀ x (1 : ℂ) * (1 - W * W.conjTranspose)
-
-theorem sum_single_diag : ∑ x : b, Matrix.single x x (1 : ℂ) = 1 := by
-  ext p q
-  simp only [Matrix.sum_apply, Matrix.one_apply, Matrix.single, Matrix.of_apply]
-  rw [Finset.sum_eq_single p]
-  · rcases eq_or_ne p q with h | h <;> simp [h]
-  · intro x _ hx
-    exact if_neg (fun h => hx h.1)
-  · intro h
-    exact absurd (Finset.mem_univ p) h
 
 theorem unIsometryKraus_tp (W : Matrix b a ℂ) (hW : W.conjTranspose * W = 1) (a₀ : a) :
     ∑ k, (unIsometryKraus W a₀ k).conjTranspose * unIsometryKraus W a₀ k = 1 := by
@@ -136,7 +120,7 @@ theorem unIsometryKraus_tp (W : Matrix b a ℂ) (hW : W.conjTranspose * W = 1) (
     calc ∑ x : b, Q * Matrix.single x x (1 : ℂ) * Q
         = Q * (∑ x : b, Matrix.single x x (1 : ℂ)) * Q := by
           simp only [Finset.mul_sum, Finset.sum_mul]
-      _ = Q * Q := by rw [sum_single_diag, Matrix.mul_one]
+      _ = Q * Q := by rw [Matrix.sum_single_one, Matrix.mul_one]
       _ = Q := hQQ
   rw [Finset.sum_congr rfl fun x _ => hterm x, hsum, hQ]
   abel
@@ -153,7 +137,7 @@ theorem unIsometry_map (W : Matrix b a ℂ) (hW : W.conjTranspose * W = 1) (a₀
       = W.conjTranspose * Y * W
         + ∑ x : b, (Matrix.single a₀ x (1 : ℂ) * (1 - W * W.conjTranspose)) * Y *
             (Matrix.single a₀ x (1 : ℂ) * (1 - W * W.conjTranspose)).conjTranspose := by
-  rw [unIsometry, CPTPOp.map_of_kraus_CPTPMap, of_kraus_apply, Fintype.sum_option]
+  rw [unIsometry, CPTPOp.map_of_kraus_CPTPMap, MatrixMap.of_kraus_apply, Fintype.sum_option]
   simp only [unIsometryKraus, Option.elim, Matrix.conjTranspose_conjTranspose]
 
 /-- The retraction really is a left inverse: `unIsometry W ∘ ofIsometry W = id`. -/
