@@ -5,8 +5,8 @@
 `QuantumLib/Core/` contains the shared library. Import `QuantumLib.Core` to use it
 without loading the imported project developments.
 
-The collaboration branches add `QuantumLib/LeanQEC/`, `QuantumLib/LeanQIT/`, and
-`QuantumLib/LeanQuantum/` for the corresponding projects. Their theory and examples
-stay in those folders; reusable infrastructure can move into Core. Each project
+`QuantumLib/LeanQEC/` and `QuantumLib/LeanQIT/` hold the imported Lean-QEC and Lean-QIT
+developments, and the `import-lean-quantum` branch stages `QuantumLib/LeanQuantum/` in the
+same way. Their theory and examples stay in those folders; reusable infrastructure can move into Core. Each project
 imports Core as needed, and Core does not import the project folders. Declaration
 namespaces are kept independently of these module paths.
