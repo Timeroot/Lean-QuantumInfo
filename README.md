@@ -12,3 +12,17 @@ imports Core as needed, and Core does not import the project folders. Core is wr
 system (`module`, `public import`), like physlib, so that projects using the module system can
 import any of it. Declaration
 namespaces are kept independently of these module paths.
+
+## Credits
+
+QuantumLib brings together formalizations by several groups. Each keeps its copyright, as recorded
+in the file headers, in `NOTICE`, and in `PORTING_NOTES.md`.
+
+* `QuantumLib/Core/`: Alex Meiburg and the QuantumLib contributors.
+* `QuantumLib/LeanQEC/`: [Lean-QEC](https://github.com/VerifiedQC/Lean-QEC), by Runzhou Tao and
+  Mattias Ehatamm, with Yi Lee and Xiaodi Wu. It accompanies *End-to-End Formalization of Quantum
+  Error Correction* ([arXiv:2605.16523](https://arxiv.org/abs/2605.16523)).
+* `QuantumLib/LeanQIT/`: [Lean-QIT](https://github.com/QuAIR/Lean-QIT), by Xin Wang, Chengkai
+  Zhu, Ziao Tang and Lei Zhang of the QuAIR group, with Guocheng Zhen, Yimeng Cao, Yusheng Zhao,
+  Ranyiliu Chen and Xuanqiang Zhao. It accompanies *Lean-QIT: Towards a Formal Infrastructure for
+  Quantum Information Theory* ([arXiv:2607.09632](https://arxiv.org/abs/2607.09632)).
