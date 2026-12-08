@@ -91,7 +91,7 @@ Everything kept lives under `QuantumLib/LeanQEC/`, with the `LeanQEC/LeanQEC/` p
 * `native_decide` is gone: every use of it (the orthogonality checks in `Examples/BB54.lean`,
   `Examples/BB72.lean` and `Examples/Steane.lean`) is discharged by `decide` instead. The nine
   `bv_decide` and `bv_check` calls that remain still run their LRAT checker natively, so they keep
-  the compiler in the trusted base; `QECC_FACTS.md` says which results that reaches.
+  the compiler in the trusted base; `QuantumLib/Core/QECC/QECC_FACTS.md` says which results that reaches.
 * Of the LRAT certificates, only the five small ones (4–10 KB, for the rank lemmas of `BB54` and
   `BB72` and for `steane_dist`) are checked in and replayed with `bv_check`. The four
   multi-megabyte distance certificates were dropped and those goals call `bv_decide` directly.
