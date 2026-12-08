@@ -48,3 +48,7 @@ public import QuantumLib.Core.ForMathlib.Order.EReal
 public import QuantumLib.Core.ForMathlib.Order.Majorization
 public import QuantumLib.Core.ForMathlib.RpowOperatorConvex
 public import QuantumLib.Core.ForMathlib.Wires
+public import QuantumLib.Core.States.Qudit
+public import QuantumLib.Core.Channels.Superoperator
+public import QuantumLib.Core.ForMathlib.CFCDeriv
+public import QuantumLib.Core.ForMathlib.TensorCFC
