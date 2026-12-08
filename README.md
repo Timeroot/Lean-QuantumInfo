@@ -14,6 +14,9 @@ system (`module`, `public import`), like physlib, so that projects using the mod
 import any of it. Declaration
 namespaces are kept independently of these module paths.
 
+The Clifford project is active work in progress, so `QuantumLib.lean` does not import it and
+`lake build` skips it. Build it with `lake build QuantumLib.CliffordProject`.
+
 ## Credits
 
 QuantumLib brings together formalizations by several groups. Each keeps its copyright, as recorded

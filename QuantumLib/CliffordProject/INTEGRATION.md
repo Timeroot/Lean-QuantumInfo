@@ -11,6 +11,9 @@ Core never imports this project, and this project imports neither Core nor the o
 folders (it needs only Mathlib). The adjacent README and license are the original upstream
 documents; the README's build instructions describe the upstream repository, not this copy.
 
+While the project is active work in progress, `QuantumLib.lean` does not import it, so `lake
+build` does not build it. Build it with `lake build QuantumLib.CliffordProject`.
+
 The project is the work of participants of the Lean seminar at CWI and the University of
 Amsterdam, coordinated by Māris Ozols and Carli Bruinsma: Māris Ozols, Carli Bruinsma,
 Christian Schaffner, Gina Muuss, Anjali Raj, Rik Heurter, Joppe Stokvis, Daan Planken, William
