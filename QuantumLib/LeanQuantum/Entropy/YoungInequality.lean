@@ -7,6 +7,7 @@ module
 
 public import QuantumLib.Core.States.Qudit
 public import QuantumLib.Core.Channels.Superoperator
+public import QuantumLib.Core.ForMathlib.Matrix.PosSqrt
 public import QuantumInfo.ForMathlib.StdBasis
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -37,39 +38,6 @@ open scoped MatrixOrder
 open scoped Matrix.Norms.L2Operator
 
 universe u
-
-namespace Matrix
-
-/-- `trace (A ^ p)` is the sum of the `p`-th powers of the eigenvalues, for `A` positive
-semidefinite. -/
-lemma trace_rpow_eq_sum_eigenvalues {n : Type*} [Fintype n] [DecidableEq n]
-    (A : Matrix n n ℂ) (hA : A.IsHermitian) (hA0 : 0 ≤ A) (p : ℝ) :
-    Matrix.trace (CFC.rpow A p)
-      = ∑ i, (((hA.eigenvalues i) ^ p : ℝ) : ℂ) := by
-  rw [CFC.rpow_eq_pow]
-  rw [CFC.rpow_eq_cfc_real (a := A) (y := p) (ha := hA0)]
-  have htrace :
-      Matrix.trace (cfc (fun x : ℝ => x ^ p) A)
-        = ((Matrix.charpoly (cfc (fun x : ℝ => x ^ p) A)).roots.sum) := by
-    simpa using (Matrix.trace_eq_sum_roots_charpoly (A := cfc (fun x : ℝ => x ^ p) A))
-  rw [htrace]
-  rw [hA.charpoly_cfc_eq (f := fun x : ℝ => x ^ p)]
-  have hroots :
-      (Polynomial.roots
-        (∏ i, (Polynomial.X - Polynomial.C ((((hA.eigenvalues i) ^ p : ℝ)) : ℂ))))
-        = (Finset.univ.val.bind fun i =>
-            Polynomial.roots
-              (Polynomial.X - Polynomial.C ((((hA.eigenvalues i) ^ p : ℝ)) : ℂ))) := by
-    exact Polynomial.roots_prod
-      (f := fun i => (Polynomial.X - Polynomial.C ((((hA.eigenvalues i) ^ p : ℝ)) : ℂ)))
-      (s := Finset.univ)
-      (Finset.prod_ne_zero_iff.mpr (by
-        intro i hi
-        exact Polynomial.X_sub_C_ne_zero _))
-  have hsum := congrArg Multiset.sum hroots
-  simpa using hsum
-
-end Matrix
 
 namespace QuantumState
 

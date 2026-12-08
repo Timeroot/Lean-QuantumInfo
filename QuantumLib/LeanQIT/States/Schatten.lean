@@ -2381,15 +2381,9 @@ def psdTracePower (A : CMatrix a) (_hA : A.PosSemidef) (p : ℝ) : ℝ :=
 theorem psdTracePower_eq_sum_eigenvalues_rpow
     (A : CMatrix a) (hA : A.PosSemidef) (p : ℝ) :
     psdTracePower A hA p = ∑ i, hA.isHermitian.eigenvalues i ^ p := by
-  rw [psdTracePower]
-  change (Matrix.trace (A ^ p)).re = ∑ i, hA.isHermitian.eigenvalues i ^ p
-  rw [CFC.rpow_eq_cfc_real (a := A) (y := p)
-    (ha := Matrix.nonneg_iff_posSemidef.mpr hA)]
-  rw [hA.isHermitian.cfc_eq]
-  simp only [Matrix.IsHermitian.cfc]
-  rw [Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle,
-    Unitary.coe_star_mul_self, one_mul, Matrix.trace_diagonal]
-  simp [Function.comp_apply]
+  rw [psdTracePower, Matrix.trace_rpow_eq_sum_eigenvalues A hA.isHermitian
+    (Matrix.nonneg_iff_posSemidef.mpr hA), Complex.re_sum]
+  simp
 
 /-- PSD power traces are invariant under rectangular isometry conjugation.
 

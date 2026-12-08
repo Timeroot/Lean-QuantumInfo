@@ -14,8 +14,10 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
 This module provides the matrix-level QIT wrappers around mathlib's continuous
 functional calculus square root, the inverse square root on the support, and
-real matrix powers.  It is quantum-state independent and may be consumed by
-other `QIT.Util` developments without importing the state layer.
+real matrix powers, with the trace of a real power as a sum over eigenvalues
+(`Matrix.trace_rpow_eq_sum_eigenvalues`).  It is quantum-state independent and
+may be consumed by other `QIT.Util` developments without importing the state
+layer.
 -/
 
 @[expose] public section
@@ -368,3 +370,18 @@ theorem cMatrix_trace_mul_le_of_le_posSemidef_right
 end
 
 end QIT
+
+namespace Matrix
+
+/-- The trace of a real power of a positive semidefinite matrix is the sum of the powers of its
+eigenvalues. -/
+theorem trace_rpow_eq_sum_eigenvalues {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℂ) (hA : A.IsHermitian) (hA0 : 0 ≤ A) (p : ℝ) :
+    (CFC.rpow A p).trace = ∑ i, (((hA.eigenvalues i) ^ p : ℝ) : ℂ) := by
+  rw [CFC.rpow_eq_pow, CFC.rpow_eq_cfc_real hA0, hA.cfc_eq]
+  simp only [IsHermitian.cfc]
+  rw [Unitary.conjStarAlgAut_apply, trace_mul_cycle, Unitary.coe_star_mul_self, one_mul,
+    trace_diagonal]
+  simp [Function.comp_apply]
+
+end Matrix
