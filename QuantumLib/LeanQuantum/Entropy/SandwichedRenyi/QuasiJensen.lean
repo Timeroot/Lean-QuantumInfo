@@ -3,9 +3,10 @@ Copyright (c) 2025-2026 Hayata Yamasaki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kazumi Kasaura, Hayata Yamasaki
 -/
+module
 
-import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Defs
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Defs
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
 /-!
 # Jensen–Haar inequality and monotonicity of the sandwiched Rényi divergence
@@ -37,6 +38,8 @@ The closed sub-cone construction in layer 1 uses
 `CFC.exists_pos_algebraMap_le_iff` for the lower bound (positive spectrum gives
 `∃ ε > 0, ε • 1 ≤ A`) and operator-norm bounds for the upper bound.
 -/
+
+@[expose] public section
 
 namespace SandwichedRenyiRelativeEntropy
 

@@ -3,15 +3,16 @@ Copyright (c) 2025 Hayata Yamasaki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kazumi Kasaura, Hayata Yamasaki
 -/
+module
 
-import QuantumLib.Core.States.Qudit
-import QuantumLib.Core.Channels.Superoperator
-import QuantumInfo.ForMathlib.StdBasis
-import Mathlib.Analysis.Complex.Order
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.InnerProductSpace.Trace
+public import QuantumLib.Core.States.Qudit
+public import QuantumLib.Core.Channels.Superoperator
+public import QuantumInfo.ForMathlib.StdBasis
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.InnerProductSpace.Trace
 
 /-!
 # The trace Young inequality
@@ -28,6 +29,8 @@ between the two eigenbases, and those overlaps are doubly stochastic;
 `trace_rpow_eq_sum_eigenvalues` identifies the two right-hand sides with sums of powers of
 eigenvalues.
 -/
+
+@[expose] public section
 
 open scoped ComplexOrder
 open scoped MatrixOrder

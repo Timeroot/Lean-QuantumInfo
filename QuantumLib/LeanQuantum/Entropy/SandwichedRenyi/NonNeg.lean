@@ -3,9 +3,10 @@ Copyright (c) 2025-2026 Hayata Yamasaki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kazumi Kasaura, Hayata Yamasaki
 -/
+module
 
-import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.QuasiJensen
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
+public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.QuasiJensen
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 
 /-!
 # Sandwiched Rényi divergence on non-negative operators (Frank–Lieb extension)
@@ -37,6 +38,8 @@ The main theorem reduces via case analysis:
   Theorem 1 for faithful channels (`sandwichedRenyiDiv_monotone_nonneg_perturbed`),
   and boundary continuity of `sandwichedRenyiDiv` as `ε → 0+`.
 -/
+
+@[expose] public section
 
 namespace SandwichedRenyiRelativeEntropy
 
@@ -479,7 +482,7 @@ private lemma depolarizing_kraus_sum
 
 /-- The Kraus family of the (cross-space) depolarizing channel: the operators
     `(√d_𝒦)⁻¹ • |eᵢ⟩⟨fⱼ|`, where `e` and `f` are the standard orthonormal bases of `𝒦` and `ℋ`. -/
-private noncomputable def depolKraus (ℋ 𝒦 : Type u) [Qudit ℋ] [Qudit 𝒦] :
+noncomputable def depolKraus (ℋ 𝒦 : Type u) [Qudit ℋ] [Qudit 𝒦] :
     Fin (Module.finrank ℂ 𝒦) × Fin (Module.finrank ℂ ℋ) → (ℋ →L[ℂ] 𝒦) :=
   fun p => (((Real.sqrt (Module.finrank ℂ 𝒦 : ℝ))⁻¹ : ℝ) : ℂ) •
     outerProduct (stdOrthonormalBasis ℂ ℋ p.2) (stdOrthonormalBasis ℂ 𝒦 p.1)
@@ -499,7 +502,7 @@ private lemma sum_krausTerm_depolKraus (ℋ 𝒦 : Type u) [Qudit ℋ] [Qudit �
   exact h
 
 /-- That Kraus sum is trace preserving. -/
-private lemma depolKraus_isTracePreserving (ℋ 𝒦 : Type u) [Qudit ℋ] [Qudit 𝒦] [Nontrivial 𝒦] :
+lemma depolKraus_isTracePreserving (ℋ 𝒦 : Type u) [Qudit ℋ] [Qudit 𝒦] [Nontrivial 𝒦] :
     OpMap.IsTracePreserving (∑ p, krausTerm (depolKraus ℋ 𝒦 p)) := by
   intro γ
   show Tr ((∑ p, krausTerm (depolKraus ℋ 𝒦 p)) γ) = Tr γ

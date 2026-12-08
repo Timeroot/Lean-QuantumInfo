@@ -3,13 +3,14 @@ Copyright (c) 2025 Hayata Yamasaki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kazumi Kasaura, Hayata Yamasaki
 -/
+module
 
-import QuantumLib.LeanQuantum.Entropy.YoungInequality
-import QuantumLib.Core.Channels.Superoperator
-import QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LiebAndoTrace
-import QuantumLib.Core.ForMathlib.TensorCFC
-import QuantumLib.LeanQuantum.Operators.HaarUnitary
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
+public import QuantumLib.LeanQuantum.Entropy.YoungInequality
+public import QuantumLib.Core.Channels.Superoperator
+public import QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LiebAndoTrace
+public import QuantumLib.Core.ForMathlib.TensorCFC
+public import QuantumLib.LeanQuantum.Operators.HaarUnitary
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 
 /-!
 # The sandwiched Rényi relative entropy on positive definite operators
@@ -47,6 +48,8 @@ in `QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.NonNeg`.
   `V` into a tensor product with an environment. This is what carries the data-processing
   inequality to the Haar twirl over the environment.
 -/
+
+@[expose] public section
 
 open QuantumState
 open scoped ComplexOrder NNReal Topology

@@ -3,16 +3,17 @@ Copyright (c) 2025-2026 Hayata Yamasaki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kazumi Kasaura, Hayata Yamasaki
 -/
+module
 
-import QuantumLib.Core.Channels.Superoperator
-import QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LiebAndoTrace
-import QuantumLib.Core.ForMathlib.TensorCFC
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.Algebra.Star.Unitary
+public import QuantumLib.Core.Channels.Superoperator
+public import QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LiebAndoTrace
+public import QuantumLib.Core.ForMathlib.TensorCFC
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Topology.Algebra.Star.Unitary
 
 /-!
 # Haar measure on the unitary group, and the twirl
@@ -34,6 +35,8 @@ When the first factor is the "environment" ℋ_env and the second is the main sy
 convention `E(γ) = TrLeft(U (τ ⊗ γ) U*)` where τ is the environment state on ℋ₁ and
 γ is the input state on ℋ₂.
 -/
+
+@[expose] public section
 
 open QuantumState QuantumChannel TensorCFC
 open MeasureTheory MeasureTheory.Measure
@@ -81,7 +84,7 @@ instance locallyCompactSpace_unitary [Nontrivial ℋ] : LocallyCompactSpace (uni
   exact locallyCompact_of_proper
 
 /-- The whole unitary group, as the positive compact set that `haarMeasure` normalises against. -/
-private noncomputable def unitaryPC (ℋ : Type u) [Qudit ℋ] [Nontrivial ℋ] :
+noncomputable def unitaryPC (ℋ : Type u) [Qudit ℋ] [Nontrivial ℋ] :
     TopologicalSpace.PositiveCompacts (unitary (L ℋ)) :=
   ⟨⟨Set.univ, isCompact_univ⟩, by rw [interior_univ]; exact Set.univ_nonempty⟩
 

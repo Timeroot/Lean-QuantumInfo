@@ -3,14 +3,15 @@ Copyright (c) 2025-2026 Hayata Yamasaki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kazumi Kasaura, Hayata Yamasaki
 -/
+module
 
-import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.NonNeg
-import QuantumLib.Core.ForMathlib.CFCDeriv
-import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
-import Mathlib.Analysis.RCLike.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.NonNeg
+public import QuantumLib.Core.ForMathlib.CFCDeriv
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
+public import Mathlib.Analysis.RCLike.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
 # Umegaki relative entropy as the `α → 1` limit
@@ -54,6 +55,8 @@ derivative `(log ∘ Q)'(1) = Q'(1) / Q(1)` with
 Cf. Frank–Lieb (arXiv:1306.5358v3): the `α = 1` case "follows by continuity in
 α / a limiting argument".
 -/
+
+@[expose] public section
 
 namespace SandwichedRenyiRelativeEntropy
 

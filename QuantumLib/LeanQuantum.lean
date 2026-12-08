@@ -1,9 +1,24 @@
-import QuantumLib.Core
-import QuantumLib.LeanQuantum.Operators.HaarUnitary
-import QuantumLib.LeanQuantum.Entropy.YoungInequality
-import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Defs
-import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.QuasiJensen
-import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.NonNeg
-import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Umegaki
+/-
+Copyright (c) 2025 Hayata Yamasaki. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Kazumi Kasaura, Hayata Yamasaki
+-/
+module
 
-/-! # Lean-Quantum development -/
+public import QuantumLib.Core
+public import QuantumLib.LeanQuantum.Operators.HaarUnitary
+public import QuantumLib.LeanQuantum.Entropy.YoungInequality
+public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Defs
+public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.QuasiJensen
+public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.NonNeg
+public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Umegaki
+
+/-! # Lean-Quantum development
+
+The Hayata Yamasaki group's Lean-Quantum: the sandwiched Rényi relative entropy of operators on a
+finite-dimensional Hilbert space, its data-processing inequality (Frank–Lieb) for
+`α ∈ [1/2, 1) ∪ (1, ∞)`, and its limits, with their own data-processing inequalities: the Umegaki
+relative entropy as `α → 1` and the max-relative entropy as `α → ∞`. Along the way it proves the
+trace Young inequality and builds the Haar measure on the unitary group, with the twirl.
+`QuantumLib/LeanQuantum/INTEGRATION.md` records how it lines up with the rest of QuantumLib.
+-/
