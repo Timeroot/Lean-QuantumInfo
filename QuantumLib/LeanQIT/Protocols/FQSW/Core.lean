@@ -141,12 +141,9 @@ theorem fqswAppendStateRight_applyState
   rw [state_reindex_prodPUnit_symm_eq_prod_unit]
   rw [CPTPOp.prod_apply_prod]
   congr
-  · apply MState.ext
-    rw [CPTPOp.mat_coe_eq_apply_mat]
-    simp [CPTPOp.id_map]
-  · apply MState.ext
-    ext i j
-    simp [CPTPOp.mat_coe_eq_apply_mat, CPTPOp.prepare_map]
+  apply MState.ext
+  ext i j
+  simp [CPTPOp.mat_coe_eq_apply_mat, CPTPOp.prepare_map]
 
 /-- Appending a fixed right-hand state is a channel, hence it cannot increase
 normalized trace distance. -/

@@ -965,11 +965,12 @@ on density operators, as `EReal`s:
 Lean-quantum's data-processing inequalities then give physlib's in a stronger form:
 `sandwichedRelRentropy_DPI` is `D̃_ α(Φ ρ‖Φ σ) ≤ D̃_ α(ρ‖σ)` for every `α ≥ 1/2` and every channel
 `Φ : CPTPOp ℋ 𝒦` between finite-dimensional Hilbert spaces, and `qRelativeEnt_DPI` is its case
-`α = 1`. physlib's `sandwichedRenyiEntropy_DPI` has `α ≥ 1` and `Φ : CPTPMap d₁ d₂`. Supporting
-lemmas: `CPTPOp.op_apply`, that `Φ ρ`, which physlib defines through density matrices, has operator
-`Φ ρ.op`; `sandwichedQuasi_re_eq_trace`, the quasi-entropy in physlib's `HermitianOp` operations;
-and `nontrivial_of_densityOp`. The file also proves `depolarizingChannel_eq_replacement`: on
-coordinate spaces the depolarizing channel is physlib's `CPTPOp.replacement MState.uniform`.
+`α = 1`. physlib's `DensityOp.sandwichedRenyiEntropy_DPI` has `α ≥ 1` and the same channels, and
+`DensityOp.qRelativeEnt_DPI` is the same statement as `qRelativeEnt_DPI`, proved independently.
+Supporting lemmas: `CPTPOp.op_apply`, that `Φ ρ` has operator `Φ ρ.op`, which holds by definition;
+`sandwichedQuasi_re_eq_trace`, the quasi-entropy in physlib's `HermitianOp` operations; and
+`nontrivial_of_densityOp`. The file also proves `depolarizingChannel_eq_replacement`: on coordinate
+spaces the depolarizing channel is physlib's `CPTPOp.replacement MState.uniform`.
 
 physlib proves joint convexity of its trace functional `Q̃_ α` on `MState d` for `α > 1`
 (`sandwichedTraceFunctional_jointly_convex`), and of `𝐃` (`qRelativeEnt_joint_convexity`).

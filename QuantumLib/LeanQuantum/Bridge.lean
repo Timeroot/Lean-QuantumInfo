@@ -20,8 +20,8 @@ entropy, and both prove data processing for them:
   operators `ρ σ : L ℋ` on any qudit, are `EReal`-valued, and are monotone under every
   `E : CPTPOp ℋ 𝒦`, for `α ∈ [1/2, 1) ∪ (1, ∞)` and at `α = 1` respectively.
 * physlib's `D̃_ α(ρ‖σ)` and `𝐃(ρ‖σ)` take density operators `ρ σ : DensityOp E` and are
-  `ℝ≥0∞`-valued. Its data-processing inequality `sandwichedRenyiEntropy_DPI` is for `α ≥ 1`, and
-  for channels `CPTPMap d₁ d₂` between the coordinate spaces `EuclideanSpace ℂ d`.
+  `ℝ≥0∞`-valued. Its data-processing inequality `DensityOp.sandwichedRenyiEntropy_DPI` is for
+  `α ≥ 1`, under every `CPTPOp E F`, and `DensityOp.qRelativeEnt_DPI` is its case `α = 1`.
 
 This file identifies the two on density operators, and combines the two developments into one
 data-processing inequality in physlib's terms, `sandwichedRelRentropy_DPI`: for every `α ≥ 1/2`
@@ -70,16 +70,11 @@ namespace CPTPOp
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
 variable [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
-variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [StdBasis ℂ E ι]
-variable [Fintype κ] [DecidableEq κ] [StdBasis ℂ F κ]
 
-/-- A channel acts on the operator of a state as its `OpMap`. (`Φ ρ` is defined through density
-matrices in the preferred bases; this says the bases drop out.) -/
-theorem op_apply (Φ : CPTPOp E F) (ρ : DensityOp E) : (Φ ρ).op.op = Φ.toLinearMap ρ.op.op := by
-  apply (StdBasis.toMat ℂ F κ).injective
-  change (((Φ.toPTPOp ρ).M : HermitianMat κ ℂ)).mat = _
-  rw [PTPOp.M_apply_MState, PTPOp.mat_apply, HPOp.map_eq]
-  exact OpMap.toMat_apply_toMat _ _
+/-- A channel acts on the operator of a state as its `OpMap`. This holds by definition: it is
+physlib's `PTPOp.op_apply_MState`, read on the underlying operators. -/
+theorem op_apply (Φ : CPTPOp E F) (ρ : DensityOp E) : (Φ ρ).op.op = Φ.toLinearMap ρ.op.op :=
+  rfl
 
 end CPTPOp
 
@@ -182,12 +177,10 @@ theorem coe_qRelativeEnt [Nontrivial ℋ] (ρ σ : DensityOp ℋ) :
     rfl
   · rw [dif_neg h, if_neg ((suppLE_iff_ker_le _ _).not.2 h), EReal.coe_ennreal_top]
 
-variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [StdBasis ℂ ℋ ι]
-variable [Fintype κ] [DecidableEq κ] [StdBasis ℂ 𝒦 κ]
-
 /-- **Data processing for the quantum relative entropy**, under any channel between
 finite-dimensional Hilbert spaces: `𝐃(Φ ρ‖Φ σ) ≤ 𝐃(ρ‖σ)`. From LeanQuantum's
-`umegakiRelEntropyNN_monotone`. -/
+`umegakiRelEntropyNN_monotone`. physlib proves the same statement, `DensityOp.qRelativeEnt_DPI`, as
+the limit `α → 1⁺` of its sandwiched Rényi inequality. -/
 theorem qRelativeEnt_DPI (Φ : CPTPOp ℋ 𝒦) (ρ σ : DensityOp ℋ) : 𝐃(Φ ρ‖Φ σ) ≤ 𝐃(ρ‖σ) := by
   have := nontrivial_of_densityOp ρ
   have := nontrivial_of_densityOp (Φ ρ)
@@ -198,7 +191,7 @@ theorem qRelativeEnt_DPI (Φ : CPTPOp ℋ 𝒦) (ρ σ : DensityOp ℋ) : 𝐃(�
 /-- **Data processing for the sandwiched Rényi relative entropy**, for every `α ≥ 1/2` and under
 any channel between finite-dimensional Hilbert spaces: `D̃_ α(Φ ρ‖Φ σ) ≤ D̃_ α(ρ‖σ)`. From
 LeanQuantum's `sandwichedRenyiDivNN_monotone` for `α ≠ 1`, and `qRelativeEnt_DPI` at `α = 1`.
-physlib's `sandwichedRenyiEntropy_DPI` is the case `α ≥ 1` with `Φ : CPTPMap d₁ d₂`. -/
+physlib's `DensityOp.sandwichedRenyiEntropy_DPI` is the case `α ≥ 1`. -/
 theorem sandwichedRelRentropy_DPI {α : ℝ} (hα : 1 / 2 ≤ α) (Φ : CPTPOp ℋ 𝒦)
     (ρ σ : DensityOp ℋ) : D̃_ α(Φ ρ‖Φ σ) ≤ D̃_ α(ρ‖σ) := by
   have := nontrivial_of_densityOp ρ

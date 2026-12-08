@@ -43,8 +43,8 @@ The kernel inclusion for `α < 1` reflects a difference in convention: physlib s
 below `α = 1`. With the identifications, this project's data-processing inequalities give physlib's
 for every `α ≥ 1/2` and every channel `Φ : CPTPOp ℋ 𝒦` between finite-dimensional Hilbert spaces:
 `sandwichedRelRentropy_DPI`, and `qRelativeEnt_DPI` at `α = 1`. physlib's own
-`sandwichedRenyiEntropy_DPI` covers `α ≥ 1` and channels `CPTPMap d₁ d₂` between coordinate
-spaces.
+`DensityOp.sandwichedRenyiEntropy_DPI` covers `α ≥ 1` for the same channels, and
+`DensityOp.qRelativeEnt_DPI` is its case `α = 1`.
 
 Joint convexity goes the same way. physlib works with the trace functional
 `Q̃_ α(ρ‖σ) = Tr (σ^β ρ σ^β)^α` of states `ρ σ : MState d`, and proves it jointly convex for
