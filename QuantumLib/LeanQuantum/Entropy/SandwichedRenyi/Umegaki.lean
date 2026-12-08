@@ -7,6 +7,7 @@ module
 
 public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.NonNeg
 public import QuantumLib.Core.ForMathlib.CFCDeriv
+public import QuantumLib.Core.ForMathlib.Exponential
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -282,7 +283,7 @@ lemma continuousAt_quasiIntegrand {ρ σ : L ℋ}
   have h2 : ContinuousAt (fun p : ℝ × ℝ => p.2 • CFC.log (K p.1)) ((1:ℝ), (1:ℝ)) :=
     continuousAt_snd.smul h1
   have h3 : ContinuousAt (fun p : ℝ × ℝ => NormedSpace.exp (p.2 • CFC.log (K p.1))) ((1:ℝ), (1:ℝ)) :=
-    QuantumState.continuous_normedSpace_exp.continuousAt.comp h2
+    NormedSpace.exp_continuous'.continuousAt.comp h2
   exact QuantumState.continuous_re_trace.continuousAt.comp (h3.mul h1)
 
 omit [Nontrivial ℋ] in

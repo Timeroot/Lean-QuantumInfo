@@ -113,12 +113,6 @@ lemma hasDerivAt_reTrace_mul_left {F : ℝ → L ℋ} {F' : L ℋ} {α₀ : ℝ}
   have hcomp := (reTraceMulLeft ρ).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt α₀ hF
   simpa [reTraceMulLeft, LinearMap.coe_toContinuousLinearMap, Function.comp_def] using hcomp
 
-/-- The Banach-algebra exponential is continuous on `L ℋ` (via the field `ℝ`). -/
-lemma continuous_normedSpace_exp : Continuous (NormedSpace.exp : L ℋ → L ℋ) := by
-  rw [← continuousOn_univ, ← Metric.eball_top_eq_univ (0 : L ℋ),
-    ← NormedSpace.expSeries_radius_eq_top ℝ (L ℋ)]
-  exact NormedSpace.continuousOn_exp
-
 /-- `X ↦ Re Tr X` is continuous on `L ℋ` (finite dimension). -/
 lemma continuous_re_trace : Continuous (fun X : L ℋ => (Tr X).re) :=
   Complex.continuous_re.comp (LinearMap.continuous_of_finiteDimensional (Tr : L ℋ →ₗ[ℂ] ℂ))

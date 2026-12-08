@@ -83,16 +83,11 @@ instance locallyCompactSpace_unitary [Nontrivial ℋ] : LocallyCompactSpace (uni
   have : ProperSpace (unitary (L ℋ)) := proper_of_compact
   exact locallyCompact_of_proper
 
-/-- The whole unitary group, as the positive compact set that `haarMeasure` normalises against. -/
-noncomputable def unitaryPC (ℋ : Type u) [Qudit ℋ] [Nontrivial ℋ] :
-    TopologicalSpace.PositiveCompacts (unitary (L ℋ)) :=
-  ⟨⟨Set.univ, isCompact_univ⟩, by rw [interior_univ]; exact Set.univ_nonempty⟩
-
-/-- The normalized (probability) Haar measure on the unitary group of `L ℋ`.
-    Normalized so that `haarUnitary ℋ Set.univ = 1`, making it a probability measure. -/
+/-- The normalized (probability) Haar measure on the unitary group of `L ℋ`: the Haar measure
+    normalized on the whole group `⊤`, so that `haarUnitary ℋ Set.univ = 1`. -/
 noncomputable def haarUnitary (ℋ : Type u) [Qudit ℋ] [Nontrivial ℋ] :
     Measure (unitary (L ℋ)) :=
-  haarMeasure (unitaryPC ℋ)
+  haarMeasure ⊤
 
 /-- `haarUnitary` is a Haar measure, hence left invariant. -/
 instance haarUnitary_isHaarMeasure [Nontrivial ℋ] :
@@ -103,9 +98,9 @@ instance haarUnitary_isHaarMeasure [Nontrivial ℋ] :
 /-- `haarUnitary` is a probability measure on a compact group. -/
 instance haarUnitary_isProbabilityMeasure [Nontrivial ℋ] :
     IsProbabilityMeasure (haarUnitary ℋ) :=
-  ⟨by change haarMeasure (unitaryPC ℋ) Set.univ = 1
-      have : haarMeasure (unitaryPC ℋ) (unitaryPC ℋ : Set _) = 1 := haarMeasure_self
-      simpa [unitaryPC] using this⟩
+  ⟨by
+    rw [haarUnitary, ← TopologicalSpace.PositiveCompacts.coe_top]
+    exact haarMeasure_self⟩
 
 end CompactHaar
 
