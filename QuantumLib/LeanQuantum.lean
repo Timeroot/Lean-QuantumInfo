@@ -12,6 +12,7 @@ public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Defs
 public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.QuasiJensen
 public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.NonNeg
 public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Umegaki
+public import QuantumLib.LeanQuantum.Bridge
 
 /-! # Lean-Quantum development
 
@@ -20,5 +21,8 @@ finite-dimensional Hilbert space, its data-processing inequality (Frank–Lieb) 
 `α ∈ [1/2, 1) ∪ (1, ∞)`, and its limits, with their own data-processing inequalities: the Umegaki
 relative entropy as `α → 1` and the max-relative entropy as `α → ∞`. Along the way it proves the
 trace Young inequality and builds the Haar measure on the unitary group, with the twirl.
-`QuantumLib/LeanQuantum/INTEGRATION.md` records how it lines up with the rest of QuantumLib.
+`QuantumLib.LeanQuantum.Bridge` identifies these relative entropies with physlib's `D̃_ α` and `𝐃`
+on density operators, and so proves physlib's data-processing inequality for every `α ≥ 1/2`
+and every channel. `QuantumLib/LeanQuantum/INTEGRATION.md` records how the rest lines up with
+QuantumLib.
 -/

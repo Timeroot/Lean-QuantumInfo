@@ -1103,18 +1103,17 @@ private lemma sandwichedQuasi_re_eq_zero_iff
   · intro hM0
     rw [hM0, CFC.zero_rpow (ne_of_gt hα0), map_zero, Complex.zero_re]
 
-/-- **Support-overlap ⟹ `Q_α ≠ 0` (α > 1).** Under `suppLE ρ σ` with `ρ ≠ 0`, the
+/-- **Support-overlap ⟹ `Q_α ≠ 0` (α > 0).** Under `suppLE ρ σ` with `ρ ≠ 0`, the
     quasi-entropy is non-zero. Indeed `Q_α.re = 0 ⟺ σ^β ρ σ^β = 0`; expanding in the
     eigenbasis of `σ`, this forces `⟨b_k, ρ b_i⟩ = 0` for all `i, k` (using `suppLE` to
     kill the `ker σ` directions and positivity of `eigᵢ^β` elsewhere), hence `ρ = 0`,
     contradicting `ρ ≠ 0`. -/
-private lemma sandwichedQuasi_re_ne_zero_of_suppLE
+lemma sandwichedQuasi_re_ne_zero_of_suppLE
     {ℋ : Type u} [Qudit ℋ] [Nontrivial ℋ]
-    {α : ℝ} (hα_gt : 1 < α) {ρ σ : L ℋ}
+    {α : ℝ} (hαpos : 0 < α) {ρ σ : L ℋ}
     (hρ : 0 ≤ ρ) (hσ : 0 ≤ σ) (hsupp : suppLE ρ σ) (hρ0 : ρ ≠ 0) :
     (sandwichedQuasi α ρ σ).re ≠ 0 := by
   intro hzre
-  have hαpos : 0 < α := by linarith
   set β : ℝ := (1-α)/(2*α) with hβ
   rw [sandwichedQuasi_re_eq_zero_iff hαpos hρ hσ] at hzre
   apply hρ0
@@ -1221,7 +1220,7 @@ private lemma sandwichedRenyiDiv_tendsto_of_suppLE
   unfold sandwichedRenyiDiv
   have h_tr : (Tr ρ).re ≠ 0 := ne_of_gt (trace_re_pos_of_ne_zero hρ hρ0)
   have h_Q : (sandwichedQuasi α ρ σ).re ≠ 0 :=
-    sandwichedQuasi_re_ne_zero_of_suppLE hα_gt hρ hσ hsupp hρ0
+    sandwichedQuasi_re_ne_zero_of_suppLE (by linarith) hρ hσ hsupp hρ0
   -- (1) `Q_α(ρ+εI ‖ σ+εI) → Q_α(ρ ‖ σ)` as ε → 0+ (deep step under `suppLE`).
   have hQ : Filter.Tendsto
       (fun ε : ℝ =>
@@ -1884,7 +1883,7 @@ private lemma sandwichedRenyiDiv_tendsto_faithful
   -- `sandwichedRenyiDiv` tendsto over the real parameter `λ`.
   have hTr0 : (Tr Eρ).re ≠ 0 := ne_of_gt (trace_re_pos_of_ne_zero hEρ_nn hEρ0)
   have hQ0 : (sandwichedQuasi α Eρ Eσ).re ≠ 0 :=
-    sandwichedQuasi_re_ne_zero_of_suppLE hα_gt hEρ_nn hEσ_nn hEsupp hEρ0
+    sandwichedQuasi_re_ne_zero_of_suppLE (by linarith) hEρ_nn hEσ_nn hEsupp hEρ0
   have hQre : Filter.Tendsto
       (fun lam : ℝ => (sandwichedQuasi α (((1-lam:ℝ):ℂ)•Eρ + ((lam*cρ:ℝ):ℂ)•(1:L 𝒦))
         (((1-lam:ℝ):ℂ)•Eσ + ((lam*cσ:ℝ):ℂ)•(1:L 𝒦))).re)
