@@ -844,7 +844,7 @@ Besides the move (and the corresponding import rewrites), the changes made were:
   the only names lean-quantum left in the root namespace. Four of them are stated in terms of `Tr`
   and `L ℋ` and are now in `QuantumState` alongside those; the fifth,
   `matrix_trace_rpow_eq_sum_eigenvalues`, mentions no operator at all and is
-  `Matrix.trace_rpow_eq_sum_eigenvalues`.
+  `Matrix.trace_rpow_eq_sum_eigenvalues`, now in Core (see below).
 * `QuantumState.Tr` and `QuantumChannel.outerProduct` are reducible abbreviations for
   `LinearMap.trace` and `InnerProductSpace.rankOne`, and six of the `@[simp]` lemmas about them
   could not fire. `Tr_apply` carried `@[simp]`, which made `LinearMap.trace` the normal form and so
@@ -913,3 +913,61 @@ Duplicated lemmas were also collapsed:
 * `pdSubCone_convex`, `pdSubCone_isClosed`, `pdSubCone_unitary_conj` and the
   `smul_one_conj_unitary_eq` that only they used were left without callers by the move to
   `pdSet`, and were deleted.
+
+### Merging into QuantumLib
+
+The merge itself made these changes:
+
+* Every file is a module (`module`, `public import`, `@[expose] public section`), like the rest
+  of Core. An exposed definition cannot mention a private one, so `depolKraus` and
+  `depolKraus_isTracePreserving` in `SandwichedRenyi/NonNeg.lean` are now public. As a module,
+  `Core/ForMathlib/CFCDeriv.lean` imports `Mathlib.LinearAlgebra.Complex.FiniteDimensional`
+  itself; the plain file had received it through an import that Mathlib makes privately.
+* `haarUnitary` is the Haar measure normalized on the whole group, `haarMeasure ⊤`, which is how
+  Lean-QIT builds its `unitaryHaarMeasure`. It used to be normalized on `unitaryPC`, a hand-built
+  copy of `⊤ : PositiveCompacts`, which is gone.
+* `Matrix.trace_rpow_eq_sum_eigenvalues` moved from `Entropy/YoungInequality.lean` to
+  `Core/ForMathlib/Matrix/PosSqrt.lean`, with Lean-QIT's shorter proof (through
+  `IsHermitian.cfc_eq` rather than the roots of the characteristic polynomial). Lean-QIT's
+  `QIT.psdTracePower_eq_sum_eigenvalues_rpow`, the same statement for the real part, now follows
+  from it.
+* `QuantumState.continuous_normedSpace_exp` was Core's `NormedSpace.exp_continuous'` (from
+  `Core/ForMathlib/Exponential.lean`, for any real Banach algebra) stated for `L ℋ`. It was
+  removed, and its one caller uses `exp_continuous'`.
+* `sandwichedQuasi_re_ne_zero_of_suppLE` is public, and stated for `α > 0` instead of `α > 1`,
+  since its proof only used `α > 0`. `Bridge.lean` uses it below `α = 1`.
+* New in `Core/Channels/Superoperator.lean`: `matEquiv_comp` and `matEquiv_one` (`matEquiv` is
+  multiplicative), `sum_conjTranspose_matEquiv_mul`, and `ofKraus_eq_of_kraus_CPTPMap`, which
+  identifies `ofKraus V` with physlib's `CPTPOp.of_kraus_CPTPMap` of the matrices of `V` in the
+  preferred bases.
+* `Bridge.lean` imports physlib's `QuantumInfo.Entropy.Relative`, and with it
+  `QuantumInfo.Entropy.SSA`, which declares `MState.traceLeft_continuous` and
+  `MState.traceRight_continuous`. Lean-QIT's `States/Topology.lean` declared the same two lemmas
+  under the same names, so the library root could not import both. Lean-QIT's copies were deleted,
+  and their three callers use physlib's: `Information/Entropy/Entropy.lean` now imports
+  `QuantumInfo.Entropy.SSA` in place of `QuantumInfo.Entropy.VonNeumann`, which SSA re-exports. A
+  comparison of declaration names found no other name declared both by Lean-QEC or Lean-QIT and by
+  lean-quantum or the physlib files it imports.
+
+### The bridge
+
+`QuantumLib/LeanQuantum/Bridge.lean` identifies lean-quantum's relative entropies with physlib's,
+on density operators, as `EReal`s:
+
+* `coe_sandwichedRelRentropy_of_one_lt`: `D̃_ α(ρ‖σ) = sandwichedRenyiDivNN α ρ σ` for `α > 1`;
+* `coe_sandwichedRelRentropy_of_lt_one`: the same for `0 < α < 1` when `ker σ ≤ ker ρ`. Without
+  the inclusion physlib's value is `⊤` by convention, while lean-quantum's is the finite
+  Frank–Lieb value;
+* `coe_qRelativeEnt`: `𝐃(ρ‖σ) = umegakiRelEntropyNN ρ σ`.
+
+Lean-quantum's data-processing inequalities then give physlib's in a stronger form:
+`sandwichedRelRentropy_DPI` is `D̃_ α(Φ ρ‖Φ σ) ≤ D̃_ α(ρ‖σ)` for every `α ≥ 1/2` and every channel
+`Φ : CPTPOp ℋ 𝒦` between finite-dimensional Hilbert spaces, and `qRelativeEnt_DPI` is its case
+`α = 1`. physlib's `sandwichedRenyiEntropy_DPI` has `α ≥ 1` and `Φ : CPTPMap d₁ d₂`. Supporting
+lemmas: `CPTPOp.op_apply`, that `Φ ρ`, which physlib defines through density matrices, has operator
+`Φ ρ.op`; `sandwichedQuasi_re_eq_trace`, the quasi-entropy in physlib's `HermitianOp` operations;
+and `nontrivial_of_densityOp`. The file also proves `depolarizingChannel_eq_replacement`: on
+coordinate spaces the depolarizing channel is physlib's `CPTPOp.replacement MState.uniform`.
+
+`QuantumLib/LeanQuantum/INTEGRATION.md` lists the overlaps with Lean-QIT and physlib that are not
+identified.

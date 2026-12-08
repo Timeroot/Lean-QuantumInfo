@@ -10,11 +10,11 @@ QuantumLib builds on it.
 `QuantumLib/Core/` contains the shared library. Import `QuantumLib.Core` to use it
 without loading the imported project developments.
 
-`QuantumLib/LeanQEC/` and `QuantumLib/LeanQIT/` hold the imported Lean-QEC and Lean-QIT
-developments, and `QuantumLib/CliffordProject/` the Clifford project, converted from its Verso
-blueprint; the `import-lean-quantum` branch stages `QuantumLib/LeanQuantum/` in the
-same way. Their theory and examples stay in those folders; reusable infrastructure can move into Core. Each project
-imports Core as needed, and Core does not import the project folders. Core is written in Lean's module
+`QuantumLib/LeanQEC/`, `QuantumLib/LeanQIT/` and `QuantumLib/LeanQuantum/` hold the imported
+Lean-QEC, Lean-QIT and Lean-Quantum developments, and `QuantumLib/CliffordProject/` the Clifford
+project, converted from its Verso blueprint. Their theory and examples stay in those folders;
+reusable infrastructure can move into Core. Each project imports Core as needed, and Core does not
+import the project folders. Core is written in Lean's module
 system (`module`, `public import`), like physlib, so that projects using the module system can
 import any of it. Declaration
 namespaces are kept independently of these module paths.
@@ -38,3 +38,8 @@ in the file headers, in `NOTICE`, and in `PORTING_NOTES.md`.
 * `QuantumLib/CliffordProject/`: the [Clifford project](https://github.com/marozols/clifford-project),
   by participants of the Lean seminar at CWI and the University of Amsterdam coordinated by Māris
   Ozols and Carli Bruinsma; `QuantumLib/CliffordProject/INTEGRATION.md` lists them.
+* `QuantumLib/LeanQuantum/`: [Lean-Quantum](https://github.com/Hayata-Yamasaki-Group/lean-quantum),
+  by Kazumi Kasaura, Kei Tsukamoto, Kento Mori, Risa Mizuno, Takahiro Namatame, Yuta Oriike,
+  Masaya Taniguchi, Sho Sonoda and Hayata Yamasaki. It accompanies *Lean-Quantum: Toward
+  AI-Assisted Formalization of Quantum Information* ([arXiv:2607.05492](https://arxiv.org/abs/2607.05492)).
+  Its trace inequalities are in physlib, under `QuantumInfo/ForMathlib/HayataGroup/`.
