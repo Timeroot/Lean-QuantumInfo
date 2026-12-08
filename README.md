@@ -1,5 +1,10 @@
 # Quantum Information and Quantum Computing in Lean
 
+The quantum information library that used to be in this repository (`QuantumInfo/`) is now part of
+[Physlib](https://github.com/leanprover-community/physlib), in its
+[`QuantumInfo/`](https://github.com/leanprover-community/physlib/tree/master/QuantumInfo) folder.
+QuantumLib builds on it.
+
 ## Library layout
 
 `QuantumLib/Core/` contains the shared library. Import `QuantumLib.Core` to use it
