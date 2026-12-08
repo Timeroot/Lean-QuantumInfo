@@ -8,6 +8,7 @@ module
 public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.NonNeg
 public import QuantumLib.LeanQuantum.Entropy.SandwichedRenyi.Umegaki
 public import QuantumInfo.Entropy.Relative
+public import QuantumInfo.Channels.CPTP
 
 /-!
 # LeanQuantum's relative entropies are physlib's
@@ -45,6 +46,8 @@ follows Frank–Lieb and Müller-Lennert et al. and keeps the finite value
   `coe_qRelativeEnt`: the identifications, as `EReal`s.
 * `sandwichedRelRentropy_DPI` and `qRelativeEnt_DPI`: data processing for `D̃_ α` with `α ≥ 1/2`,
   and for `𝐃`, under any `CPTPOp`.
+* `depolarizingChannel_eq_replacement`: on coordinate spaces, LeanQuantum's depolarizing channel is
+  physlib's replacement channel onto the maximally mixed state.
 -/
 
 @[expose] public section
@@ -209,5 +212,25 @@ theorem sandwichedRelRentropy_DPI {α : ℝ} (hα : 1 / 2 ≤ α) (Φ : CPTPOp �
   · rw [← EReal.coe_ennreal_le_coe_ennreal_iff, coe_sandwichedRelRentropy_of_one_lt hgt,
       coe_sandwichedRelRentropy_of_one_lt hgt, CPTPOp.op_apply, CPTPOp.op_apply]
     exact sandwichedRenyiDivNN_monotone Φ hα hgt.ne' hρ hσ
+
+/-- On coordinate spaces, the depolarizing channel `γ ↦ (Tr γ / d) • 1` is physlib's replacement
+channel onto the maximally mixed state. -/
+theorem depolarizingChannel_eq_replacement {a b : Type u} [Fintype a] [DecidableEq a] [Nonempty a]
+    [Fintype b] [DecidableEq b] [Nonempty b] :
+    depolarizingChannel (EuclideanSpace ℂ a) (EuclideanSpace ℂ b) =
+      CPTPOp.replacement (dIn := a) MState.uniform := by
+  refine CPTPOp.ext (OpMap.toMat_injective (ι := a) (κ := b) (LinearMap.ext fun M ↦ ?_))
+  change _ = (CPTPOp.replacement (dIn := a) (MState.uniform : MState b)).map M
+  have htr : Tr ((StdBasis.toMat ℂ (EuclideanSpace ℂ a) a).symm M) = M.trace := by
+    rw [Tr_apply, ← StdBasis.trace_toMat, StarAlgEquiv.apply_symm_apply]
+  have hu : (MState.uniform : MState b).m = ((Fintype.card b : ℂ)⁻¹) • (1 : Matrix b b ℂ) := by
+    rw [← DensityOp.mat_M, MState.uniform, MState.coe_ofClassical, HermitianMat.diagonal_mat]
+    ext i j
+    by_cases hij : i = j
+    · subst hij
+      simp [ProbDistribution.uniform_def]
+    · simp [hij]
+  rw [CPTPOp.replacement_map, OpMap.toMat_apply, depolarizingChannel_apply, map_smul, map_one, htr,
+    hu, finrank_euclideanSpace, smul_smul, div_eq_mul_inv]
 
 end SandwichedRenyiRelativeEntropy
