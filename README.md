@@ -6,7 +6,8 @@
 without loading the imported project developments.
 
 `QuantumLib/LeanQEC/` and `QuantumLib/LeanQIT/` hold the imported Lean-QEC and Lean-QIT
-developments, and the `import-lean-quantum` branch stages `QuantumLib/LeanQuantum/` in the
+developments, and `QuantumLib/CliffordProject/` the Clifford project, converted from its Verso
+blueprint; the `import-lean-quantum` branch stages `QuantumLib/LeanQuantum/` in the
 same way. Their theory and examples stay in those folders; reusable infrastructure can move into Core. Each project
 imports Core as needed, and Core does not import the project folders. Core is written in Lean's module
 system (`module`, `public import`), like physlib, so that projects using the module system can
@@ -26,3 +27,6 @@ in the file headers, in `NOTICE`, and in `PORTING_NOTES.md`.
   Zhu, Ziao Tang and Lei Zhang of the QuAIR group, with Guocheng Zhen, Yimeng Cao, Yusheng Zhao,
   Ranyiliu Chen and Xuanqiang Zhao. It accompanies *Lean-QIT: Towards a Formal Infrastructure for
   Quantum Information Theory* ([arXiv:2607.09632](https://arxiv.org/abs/2607.09632)).
+* `QuantumLib/CliffordProject/`: the [Clifford project](https://github.com/marozols/clifford-project),
+  by participants of the Lean seminar at CWI and the University of Amsterdam coordinated by Māris
+  Ozols and Carli Bruinsma; `QuantumLib/CliffordProject/INTEGRATION.md` lists them.

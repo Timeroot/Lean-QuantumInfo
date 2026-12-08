@@ -2,7 +2,8 @@
 
 These notes describe the earlier integration work, now restored on top of
 the complete upstream history. The current layout and provenance of each import are in
-`QuantumLib/LeanQEC/INTEGRATION.md` and `QuantumLib/LeanQIT/INTEGRATION.md`. Upstream licenses,
+`QuantumLib/LeanQEC/INTEGRATION.md`, `QuantumLib/LeanQIT/INTEGRATION.md` and
+`QuantumLib/CliffordProject/INTEGRATION.md`. Upstream licenses,
 notices, and README files are now retained in each project's directory; earlier
 references below to dropping those documents describe the old staging import.
 
