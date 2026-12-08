@@ -11,7 +11,7 @@ public import QuantumLib.LeanQIT.States.Purification.Gram
 public import QuantumLib.LeanQIT.States.TraceNorm.Distance
 public import QuantumLib.LeanQIT.States.Topology
 public import QuantumLib.Core.ForMathlib.MatrixInstances
-public import QuantumInfo.Entropy.VonNeumann
+public import QuantumInfo.Entropy.SSA
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic

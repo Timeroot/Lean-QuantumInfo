@@ -157,38 +157,6 @@ theorem purifiedBall_isCompact (ρ : MState a) (ε : ℝ) :
     (MState.isCompact_univ (a := a)).inter_right (purifiedBall_isClosed (a := a) ρ ε)
   simpa [Set.univ_inter] using hcompact
 
-variable {b : Type v} [Fintype b] [DecidableEq b]
-
-/-- The first marginal is continuous in the density-matrix topology. -/
-theorem traceRight_continuous :
-    Continuous (fun ρ : MState (a × b) => ρ.traceRight) := by
-  refine continuous_of_continuous_m ?_
-  simp only [MState.traceRight_m]
-  refine continuous_pi ?_
-  intro i
-  refine continuous_pi ?_
-  intro i'
-  simp only [Matrix.traceRight, Matrix.of_apply]
-  refine continuous_finsetSum Finset.univ ?_
-  intro j _
-  exact (continuous_apply (i', j)).comp
-    ((continuous_apply (i, j)).comp MState.continuous_matrix)
-
-/-- The second marginal is continuous in the density-matrix topology. -/
-theorem traceLeft_continuous :
-    Continuous (fun ρ : MState (a × b) => ρ.traceLeft) := by
-  refine continuous_of_continuous_m ?_
-  simp only [MState.traceLeft_m]
-  refine continuous_pi ?_
-  intro j
-  refine continuous_pi ?_
-  intro j'
-  simp only [Matrix.traceLeft, Matrix.of_apply]
-  refine continuous_finsetSum Finset.univ ?_
-  intro i _
-  exact (continuous_apply (i, j')).comp
-    ((continuous_apply (i, j)).comp MState.continuous_matrix)
-
 end MState
 
 namespace Ket
