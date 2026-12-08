@@ -34,6 +34,8 @@ channel is a `CPTPOp ℋ₁ ℋ₂`. This file collects the qudit-specific tools
   operators along an isomorphism of the underlying spaces.
 * `krausToStinespringOperator`, the Stinespring operator of a Kraus family, and `trRight_kraus`,
   which recovers the channel from it.
+* `ofKraus V`, the channel with Kraus operators `V`. `ofKraus_eq_of_kraus_CPTPMap` identifies it
+  with physlib's `CPTPOp.of_kraus_CPTPMap` of their matrices in the preferred bases.
 -/
 
 @[expose] public section
@@ -150,6 +152,17 @@ theorem matEquiv_self (b : OrthonormalBasis ι ℂ ℋ₁) (A : L ℋ₁) :
     matEquiv b b A = StdBasis.toMatOf b A := by
   ext i j
   rw [matEquiv_apply, StdBasis.toMatOf_apply]
+
+/-- `matEquiv` takes composition to the matrix product. -/
+theorem matEquiv_comp {ℋ₃ : Type*} [Qudit ℋ₃] {μ : Type*} [Fintype μ] [DecidableEq μ]
+    (bE : OrthonormalBasis ι ℂ ℋ₁) (bF : OrthonormalBasis κ ℂ ℋ₂) (bG : OrthonormalBasis μ ℂ ℋ₃)
+    (W : ℋ₂ →L[ℂ] ℋ₃) (V : ℋ₁ →L[ℂ] ℋ₂) :
+    matEquiv bE bG (W ∘L V) = matEquiv bF bG W * matEquiv bE bF V :=
+  LinearMap.toMatrix_comp bE.toBasis bF.toBasis bG.toBasis (W : ℋ₂ →ₗ[ℂ] ℋ₃) (V : ℋ₁ →ₗ[ℂ] ℋ₂)
+
+/-- `matEquiv` takes the identity to the identity matrix. -/
+theorem matEquiv_one (b : OrthonormalBasis ι ℂ ℋ₁) : matEquiv b b (1 : L ℋ₁) = 1 :=
+  LinearMap.toMatrix_id b.toBasis
 
 end Matrices
 
@@ -487,6 +500,25 @@ theorem sum_adjoint_comp_self_eq_one {σ : Type*} [Fintype σ] (V : σ → (ℋ�
   rw [Finset.sum_mul, map_sum]
   simp only [hcyc]
   simpa only [krausTerm_apply, Tr_apply] using hT
+
+/-- The matrices of a Kraus family with `∑ Vᵣ† Vᵣ = 1` satisfy `∑ Mᵣᴴ Mᵣ = 1`. -/
+theorem sum_conjTranspose_matEquiv_mul {σ : Type*} [Fintype σ] {ι : Type*} [Fintype ι]
+    [DecidableEq ι] {κ : Type*} [Fintype κ] [DecidableEq κ] (bE : OrthonormalBasis ι ℂ ℋ₁)
+    (bF : OrthonormalBasis κ ℂ ℋ₂) (V : σ → (ℋ₁ →L[ℂ] ℋ₂)) (hV : ∑ r, (V r)† ∘L V r = 1) :
+    ∑ r, (matEquiv bE bF (V r))ᴴ * matEquiv bE bF (V r) = 1 := by
+  simp_rw [matEquiv_conjTranspose, ← matEquiv_comp, ← map_sum, hV, matEquiv_one]
+
+/-- `ofKraus V` is physlib's `CPTPOp.of_kraus_CPTPMap` of the matrices of the `V r` in the
+preferred bases. -/
+theorem ofKraus_eq_of_kraus_CPTPMap {ι : Type*} [Fintype ι] [DecidableEq ι] [StdBasis ℂ ℋ₁ ι]
+    {κ : Type*} [Fintype κ] [DecidableEq κ] [StdBasis ℂ ℋ₂ κ] {σ : Type*} [Fintype σ]
+    (V : σ → (ℋ₁ →L[ℂ] ℋ₂)) (hV : ∑ r, (V r)† ∘L V r = 1) :
+    ofKraus V hV = CPTPOp.of_kraus_CPTPMap (fun r ↦ matEquiv stdBasis stdBasis (V r))
+      (sum_conjTranspose_matEquiv_mul _ _ V hV) := by
+  refine CPTPOp.ext (OpMap.toMat_injective (ι := ι) (κ := κ) ?_)
+  refine Eq.trans ?_ (CPTPOp.map_of_kraus_CPTPMap (E := ℋ₁) (F := ℋ₂) _ _).symm
+  rw [OpMap.toMat_eq_toMatOf, ofKraus_toLinearMap, toMatOf_sum, MatrixMap.of_kraus_eq_sum_conj]
+  simp_rw [toMatOf_krausTerm]
 
 end Channel
 
