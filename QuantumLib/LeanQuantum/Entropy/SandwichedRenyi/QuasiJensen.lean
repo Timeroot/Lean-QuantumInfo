@@ -535,7 +535,7 @@ attribute [local irreducible] sandwichedQuasi
     Joint concavity of `(ρ, σ) ↦ Re Q_α(ρ‖σ)` extends from `pdSet` to the whole
     non-negative cone by an `ε → 0⁺` perturbation `(ρ, σ) ↦ (ρ + ε•1, σ + ε•1)`, using
     joint continuity on the cone (`sandwichedQuasi_re_continuousOn_nonneg`). -/
-private lemma sandwichedQuasi_re_jointlyConcave_nonneg {𝒦 : Type u} [Qudit 𝒦] [Nontrivial 𝒦]
+lemma sandwichedQuasi_re_jointlyConcave_nonneg {𝒦 : Type u} [Qudit 𝒦] [Nontrivial 𝒦]
     {α : ℝ} (hα_ge : 1 / 2 ≤ α) (hα_lt : α < 1) :
     JointlyConcaveOn {A : L 𝒦 | (0 : L 𝒦) ≤ A} {A : L 𝒦 | (0 : L 𝒦) ≤ A}
       (fun ρ σ => (sandwichedQuasi (ℋ := 𝒦) α ρ σ).re) := by

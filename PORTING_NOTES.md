@@ -936,12 +936,14 @@ The merge itself made these changes:
   removed, and its one caller uses `exp_continuous'`.
 * `sandwichedQuasi_re_ne_zero_of_suppLE` is public, and stated for `α > 0` instead of `α > 1`,
   since its proof only used `α > 0`. `Bridge.lean` uses it below `α = 1`.
+* `sandwichedQuasi_re_jointlyConcave_nonneg`, joint concavity of `Re Q_α` on the non-negative
+  cone for `α ∈ [1/2, 1)`, in `SandwichedRenyi/QuasiJensen.lean`, is public. `Bridge.lean` uses it.
 * New in `Core/Channels/Superoperator.lean`: `matEquiv_comp` and `matEquiv_one` (`matEquiv` is
   multiplicative), `sum_conjTranspose_matEquiv_mul`, and `ofKraus_eq_of_kraus_CPTPMap`, which
   identifies `ofKraus V` with physlib's `CPTPOp.of_kraus_CPTPMap` of the matrices of `V` in the
   preferred bases.
-* `Bridge.lean` imports physlib's `QuantumInfo.Entropy.Relative`, and with it
-  `QuantumInfo.Entropy.SSA`, which declares `MState.traceLeft_continuous` and
+* `Bridge.lean` imports physlib's `QuantumInfo.Entropy.Relative`, through `QuantumInfo.Entropy.DPI`,
+  and with it `QuantumInfo.Entropy.SSA`, which declares `MState.traceLeft_continuous` and
   `MState.traceRight_continuous`. Lean-QIT's `States/Topology.lean` declared the same two lemmas
   under the same names, so the library root could not import both. Lean-QIT's copies were deleted,
   and their three callers use physlib's: `Information/Entropy/Entropy.lean` now imports
@@ -968,6 +970,15 @@ lemmas: `CPTPOp.op_apply`, that `Φ ρ`, which physlib defines through density m
 `Φ ρ.op`; `sandwichedQuasi_re_eq_trace`, the quasi-entropy in physlib's `HermitianOp` operations;
 and `nontrivial_of_densityOp`. The file also proves `depolarizingChannel_eq_replacement`: on
 coordinate spaces the depolarizing channel is physlib's `CPTPOp.replacement MState.uniform`.
+
+physlib proves joint convexity of its trace functional `Q̃_ α` on `MState d` for `α > 1`
+(`sandwichedTraceFunctional_jointly_convex`), and of `𝐃` (`qRelativeEnt_joint_convexity`).
+`sandwichedTraceFunctional_eq` identifies `Q̃_ α(ρ‖σ)` with lean-quantum's `Re Q_α`, which
+carries lean-quantum's joint concavity below `α = 1` over to physlib's terms:
+`sandwichedTraceFunctional_joint_concavity` for `Q̃_ α`, and from it
+`sandwichedRelRentropy_joint_convexity`, joint convexity of `D̃_ α`, both for `α ∈ [1/2, 1)` and
+binary mixtures `p [ρ₁ ↔ ρ₂]`. The kernel inclusions that physlib's convention needs come from
+`ker_mix_le`, a copy of a private lemma of physlib's `Entropy/DPI.lean`.
 
 `QuantumLib/LeanQuantum/INTEGRATION.md` lists the overlaps with Lean-QIT and physlib that are not
 identified.

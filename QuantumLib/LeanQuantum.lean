@@ -23,6 +23,6 @@ relative entropy as `α → 1` and the max-relative entropy as `α → ∞`. Alo
 trace Young inequality and builds the Haar measure on the unitary group, with the twirl.
 `QuantumLib.LeanQuantum.Bridge` identifies these relative entropies with physlib's `D̃_ α` and `𝐃`
 on density operators, and so proves physlib's data-processing inequality for every `α ≥ 1/2`
-and every channel. `QuantumLib/LeanQuantum/INTEGRATION.md` records how the rest lines up with
-QuantumLib.
+and every channel, and the joint convexity of `D̃_ α` for `α ∈ [1/2, 1)`.
+`QuantumLib/LeanQuantum/INTEGRATION.md` records how the rest lines up with QuantumLib.
 -/

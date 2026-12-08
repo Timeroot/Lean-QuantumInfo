@@ -46,6 +46,19 @@ for every `α ≥ 1/2` and every channel `Φ : CPTPOp ℋ 𝒦` between finite-d
 `sandwichedRenyiEntropy_DPI` covers `α ≥ 1` and channels `CPTPMap d₁ d₂` between coordinate
 spaces.
 
+Joint convexity goes the same way. physlib works with the trace functional
+`Q̃_ α(ρ‖σ) = Tr (σ^β ρ σ^β)^α` of states `ρ σ : MState d`, and proves it jointly convex for
+`α > 1` (`sandwichedTraceFunctional_jointly_convex`). `Bridge.lean` identifies it with this
+project's quasi-entropy (`sandwichedTraceFunctional_eq`) and brings over the other half of
+Frank–Lieb, joint concavity for `α ∈ [1/2, 1)`:
+
+| Theorem in `Bridge.lean` | Statement, for `α ∈ [1/2, 1)` | From |
+| --- | --- | --- |
+| `sandwichedTraceFunctional_joint_concavity` | `p Q̃_ α(ρ₁‖σ₁) + (1 - p) Q̃_ α(ρ₂‖σ₂) ≤ Q̃_ α(p [ρ₁ ↔ ρ₂]‖p [σ₁ ↔ σ₂])` | `sandwichedQuasi_re_jointlyConcave_nonneg` |
+| `sandwichedRelRentropy_joint_convexity` | `D̃_ α(p [ρ₁ ↔ ρ₂]‖p [σ₁ ↔ σ₂]) ≤ p D̃_ α(ρ₁‖σ₁) + (1 - p) D̃_ α(ρ₂‖σ₂)` | the above, and concavity of `log` |
+
+The second is the counterpart, below `α = 1`, of physlib's `qRelativeEnt_joint_convexity`.
+
 ## Channels shared with physlib
 
 This project builds channels basis-free, from Kraus operators. physlib builds them from matrices in
