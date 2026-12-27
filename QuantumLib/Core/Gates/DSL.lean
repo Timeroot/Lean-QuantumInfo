@@ -241,7 +241,7 @@ private meta def expandQasm (stmts : Array (TSyntax `qasmStmt)) : MacroM Term :=
     let elems ← idxLits.mapM fun idx => `(term| ($idx : Fin $nLit))
     let vec ← `(term| ![ $elems,* ])
     let gt ← `(term|
-      QuantumLib.Gates.embedGate (n := $nLit) $vec (by decide) $(mkIdent gConst))
+      QuantumLib.Gates.embedGate (n := $nLit) $vec (by decide) $(mkCIdent gConst))
     gates := gates.push gt
   `(term| ([ $gates,* ] : List 𝐔[Fin $nLit → Fin 2]))
 
@@ -278,6 +278,14 @@ noncomputable def gateZoo : Circuit 3 :=
   }
 
 example : gateZoo.length = 10 := rfl
+
+-- The caller's namespace must not change the meaning of a built-in gate.
+namespace GateResolution
+private def QuantumLib.Gates.gCX : 𝐔[Fin 2 → Fin 2] := 1
+
+example : (qasm% { qreg q[2]; cx q[0], q[1]; }) =
+    [embedGate ![(0 : Fin 2), 1] (by decide) gCX] := rfl
+end GateResolution
 
 /-- An empty circuit evaluates to the identity. -/
 example : evalCircuit (qasm% { qreg q[4]; } : Circuit 4) = 1 := rfl
