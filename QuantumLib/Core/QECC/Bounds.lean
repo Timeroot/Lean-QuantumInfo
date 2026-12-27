@@ -244,41 +244,19 @@ theorem hamming_bound {t : ℕ} (hnd : ¬ S.IsDegenerate) (ht : 2 * t < S.distan
       by_contra hmem
       exact hnotlog ⟨hcent, hmem⟩
     obtain ⟨h, hh, hhx, hhz⟩ := mem_sup_phaseSubgroup_iff.mp hmemsup
-    -- rephase to compare two genuine Pauli errors
-    have hEx : (h * ofSym (toS f')).x = (toS f).1 := by
-      funext i
-      rw [mul_x, Pi.add_apply, hhx]
-      simp only [ofSym_x]
-      rw [(hxz i).1]
-      simp [add_assoc, CharTwo.add_self_eq_zero]
-    have hEz : (h * ofSym (toS f')).z = (toS f).2 := by
-      funext i
-      rw [mul_z, Pi.add_apply, hhz]
-      simp only [ofSym_z]
-      rw [(hxz i).2]
-      simp [add_assoc, CharTwo.add_self_eq_zero]
-    have hwE : weight (h * ofSym (toS f')) < S.distance := by
-      have hEw : weight (h * ofSym (toS f')) = weight (ofSym (toS f)) := by
-        simp only [weight, hEx, hEz, ofSym_x, ofSym_z]
-        congr!
-      omega
-    have hwF : weight (ofSym (toS f')) < S.distance := by omega
-    have hmul : (h * ofSym (toS f')) * (ofSym (toS f'))⁻¹ ∈ S.carrier := by
-      rw [mul_assoc, mul_inv_cancel, mul_one]
-      exact hh
-    have hEeq : h * ofSym (toS f') = ofSym (toS f') := by
+    have hw : weight h < S.distance := by
+      have heq : weight h = weight (ofSym (toS f - toS f')) := by
+        simp only [weight, hhx, hhz]
+      exact heq.symm ▸ lt_of_le_of_lt hwsub ht
+    have hone : h = 1 := by
       by_contra hne
-      exact hnd ⟨_, _, hne, hmul, hwE, hwF⟩
+      exact hnd ⟨h, hh, hne, hw⟩
+    have hzero : toS f - toS f' = 0 := by
+      subst h
+      exact Prod.ext (by simpa using hhx.symm) (by simpa using hhz.symm)
+    have heq := sub_eq_zero.mp hzero
     funext i
-    have h1 : (toS f).1 i = (toS f').1 i := by
-      have := congrFun hEx i
-      rw [hEeq] at this
-      simpa using this.symm
-    have h2 : (toS f).2 i = (toS f').2 i := by
-      have := congrFun hEz i
-      rw [hEeq] at this
-      simpa using this.symm
-    exact Prod.ext h1 h2
+    exact Prod.ext (congrFun (congrArg Prod.fst heq) i) (congrFun (congrArg Prod.snd heq) i)
   have hcount : B.card ≤ 2 ^ r := by
     rw [← hQcard, ← Finset.card_univ]
     exact Finset.card_le_card_of_injOn (fun f => (Submodule.Quotient.mk (toS f) : SympSpace n ⧸ W))

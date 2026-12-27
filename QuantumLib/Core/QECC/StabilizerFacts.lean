@@ -169,19 +169,20 @@ theorem syndromeEq_mul_mem {E g : PauliOp n} (hg : g ∈ S.carrier) :
         _ = h * E * g := by rw [mul_assoc]
     exact mul_right_cancel this
 
-/-- A stabilizer code is **degenerate** if two distinct logical-inequivalent errors of weight
-below the distance act identically on the code space. -/
+/-- A stabilizer code is **degenerate** if a nonidentity stabilizer has weight
+strictly below the code distance. -/
 def IsDegenerate : Prop :=
-  ∃ E F : PauliOp n, E ≠ F ∧ E * F⁻¹ ∈ S.carrier ∧ weight E < S.distance ∧ weight F < S.distance
+  ∃ g ∈ S.carrier, g ≠ 1 ∧ weight g < S.distance
 
-/-- On a nondegenerate code, low-weight errors with the same syndrome are equal. -/
+/-- Two errors differing by a stabilizer are equal on a nondegenerate code if their
+combined weight is below the distance. The stabilizer hypothesis fixes the relative phase. -/
 theorem eq_of_syndromeEq_of_nondegenerate (hnd : ¬ S.IsDegenerate)
     {E F : PauliOp n} (_hsyn : S.SyndromeEq E F)
-    (hE : weight E < S.distance) (hF : weight F < S.distance) :
+    (hw : weight E + weight F < S.distance) :
     E * F⁻¹ ∈ S.carrier → E = F := by
   intro hEF
   by_contra hne
-  exact hnd ⟨E, F, hne, hEF, hE, hF⟩
+  exact hnd ⟨_, hEF, mt mul_inv_eq_one.mp hne, lt_of_le_of_lt (weight_mul_inv_le E F) hw⟩
 
 /-! ### Knill–Laflamme (stabilizer form) -/
 

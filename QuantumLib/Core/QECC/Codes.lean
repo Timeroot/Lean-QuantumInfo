@@ -259,6 +259,15 @@ theorem fiveQubitCode_perfect :
   simp [fiveQubitCode_numLogical]
   decide
 
+/-- Every nonidentity stabilizer of the five-qubit code has weight four. -/
+theorem fiveQubitCode_nondegenerate : ¬ fiveQubitCode.IsDegenerate := by
+  rintro ⟨g, hg, hne, hw⟩
+  obtain ⟨a, rfl⟩ := fiveQubitGens_isGenFamily.mem_closure_iff.mp hg
+  have hall : ∀ a, genSpan fiveQubitGens a ≠ 1 → weight (genSpan fiveQubitGens a) = 4 := by
+    decide
+  rw [hall a hne, fiveQubitCode_distance] at hw
+  omega
+
 /-! ### Shor's nine-qubit code `⟦9,1,3⟧` -/
 
 /-- Shor's code as a CSS code: two `X`-type checks over blocks and six `Z`-type nearest-neighbour
