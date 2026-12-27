@@ -117,9 +117,10 @@ The convention matches `Qubit.controllize`: index `0` is the first tensor factor
 def gate2 (g : 𝐔[Fin 2 × Fin 2]) : 𝐔[Fin 2 → Fin 2] :=
   reindexUnitary (finTwoArrowEquiv (Fin 2)).symm g
 
-/-- The SWAP gate, as the reindexing of the identity by the swap of the two factors. -/
+/-- The SWAP gate permutes the computational basis by exchanging the two factors. -/
 def swapUnitary : 𝐔[Fin 2 × Fin 2] :=
-  reindexUnitary (Equiv.prodComm (Fin 2) (Fin 2)) 1
+  let σ : Equiv.Perm (Fin 2 × Fin 2) := Equiv.prodComm _ _
+  ⟨σ.permMatrix ℂ, σ.permMatrix_mem_unitaryGroup⟩
 
 open scoped Qubit
 

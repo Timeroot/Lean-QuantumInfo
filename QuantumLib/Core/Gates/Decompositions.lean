@@ -264,6 +264,12 @@ theorem toProd_embed01 (g : 𝐔[Fin 2 × Fin 2]) (hq : Function.Injective ![(0 
   simp only [range_cons2, Set.mem_univ, not_true_eq_false, false_implies, implies_true, if_true,
     mul_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
 
+/-- Swapping qubits 0 and 1 exchanges the two indices of every amplitude. -/
+theorem qasm_swap_mulVec (ψ : Fin 2 × Fin 2 → ℂ) :
+    (toProd (evalCircuit (qasm% { qreg q[2]; swap q[0], q[1]; }))).val *ᵥ ψ = ψ ∘ Prod.swap := by
+  simp only [evalCircuit_cons, evalCircuit_nil, one_mul, gSWAP, toProd_embed01]
+  exact permMatrix_mulVec (v := ψ) (Equiv.prodComm (Fin 2) (Fin 2))
+
 /-- A single-qubit gate placed on qubit `1` transports to `1 ⊗ᵤ g` (identity on qubit 0). -/
 theorem toProd_embed_q1 (h : 𝐔[Fin 2]) (hq : Function.Injective ![(1 : Fin 2)]) :
     toProd (embedGate ![1] hq (gate1 h)) = 1 ⊗ᵤ h := by
