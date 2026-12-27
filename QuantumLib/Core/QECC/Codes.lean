@@ -259,6 +259,15 @@ theorem fiveQubitCode_perfect :
   simp [fiveQubitCode_numLogical]
   decide
 
+/-- Every nonidentity stabilizer of the five-qubit code has weight four. -/
+theorem fiveQubitCode_nondegenerate : ¬ fiveQubitCode.IsDegenerate := by
+  rintro ⟨g, hg, hne, hw⟩
+  obtain ⟨a, rfl⟩ := fiveQubitGens_isGenFamily.mem_closure_iff.mp hg
+  have hall : ∀ a, genSpan fiveQubitGens a ≠ 1 → weight (genSpan fiveQubitGens a) = 4 := by
+    decide
+  rw [hall a hne, fiveQubitCode_distance] at hw
+  omega
+
 /-! ### Shor's nine-qubit code `⟦9,1,3⟧` -/
 
 /-- Shor's code as a CSS code: two `X`-type checks over blocks and six `Z`-type nearest-neighbour
@@ -298,6 +307,13 @@ theorem shorCode_distance : shorCode.distance = 3 := by
   refine StabGroup.distance_eq _ 3 ⟨_, shorCode_isLogical_x, by decide⟩ fun P hP => ?_
   exact StabGroup.cssCode_le_weight_of_isLogical (hx := shorXCheck) (hz := shorZCheck) _ 3
     (by decide +kernel) (by decide +kernel) hP
+
+/-- Shor's code is degenerate: its first two-qubit `Z` check has weight below three. -/
+theorem shorCode_degenerate : shorCode.IsDegenerate := by
+  refine ⟨⟨0, 0, shorZCheck 0⟩, ?_, by decide, ?_⟩
+  · exact Subgroup.subset_closure (Or.inr ⟨0, rfl⟩)
+  · rw [shorCode_distance]
+    decide
 
 /-! ### The Steane seven-qubit code `⟦7,1,3⟧` -/
 

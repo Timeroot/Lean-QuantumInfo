@@ -85,8 +85,8 @@ from the imported Lean-QEC development (fact 90 and the uncounted families after
 62. ✅ `weight E < distance ⟹ E` detectable, and no logical below weight `d` forces `distance ≥ d`. — `detectable_of_weight_lt_distance`, `lt_distance_of_no_logical`
 63. ✅ Knill–Laflamme (stabilizer form): `E` detectable ⟺ `Π E Π = c Π`. — `knill_laflamme`
 64. ✅ `2·weight E < d ⟹ E⁻¹F` detectable, and conversely: for a code with a logical operator, every pair of errors of weight `≤ t` has detectable difference **iff** `2t < d`, so `⌊(d−1)/2⌋` is exactly the correction radius. — `detectable_mul_of_weight_lt`, `exists_undetectable_mul_of_distance_le`, `forall_detectable_mul_iff`
-65. ✅ Degeneracy defined and used. — `IsDegenerate`, `SyndromeEq`
-66. ✅ Nondegenerate ⟹ equal syndromes force equal errors. — `eq_of_syndromeEq_of_nondegenerate`
+65. ✅ Degeneracy means a nonidentity stabilizer has weight below the distance. The five-qubit code is nondegenerate and Shor's nine-qubit code is degenerate. — `IsDegenerate`, `fiveQubitCode_nondegenerate`, `shorCode_degenerate`
+66. ✅ On a nondegenerate code, errors differing by a stabilizer are equal if their combined weight is below the distance. — `eq_of_syndromeEq_of_nondegenerate`
 67. ✅ The syndrome of an error against `m` generators is an explicit group homomorphism `PauliOp n →* Multiplicative ((ZMod 2)^m)`, bit `j` being the symplectic pairing with generator `j`. Its kernel is the centralizer of the stabilizer, syndromes are constant on stabilizer cosets, and equality of syndromes is exactly the relation `SyndromeEq`; a nonzero syndrome detects the error, logical operators are the nontrivial errors of zero syndrome, and for independent generators the map is onto, so all `2^m` syndromes occur. — `syndrome`, `syndromeHom`, `syndrome_mul`, `ker_syndromeHom`, `syndromeEq_iff_syndrome_eq`, `syndrome_mul_mem`, `detectable_of_syndrome_ne_zero`, `isLogical_iff_syndrome`, `syndrome_surjective`, `syndromeHom_surjective`, `SyndromeEq`, `syndromeEq_equivalence`
 68. ✅ Error and error·(stabilizer) have the same syndrome. — `syndromeEq_mul_mem`
 
