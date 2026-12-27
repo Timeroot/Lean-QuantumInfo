@@ -308,6 +308,13 @@ theorem shorCode_distance : shorCode.distance = 3 := by
   exact StabGroup.cssCode_le_weight_of_isLogical (hx := shorXCheck) (hz := shorZCheck) _ 3
     (by decide +kernel) (by decide +kernel) hP
 
+/-- Shor's code is degenerate: its first two-qubit `Z` check has weight below three. -/
+theorem shorCode_degenerate : shorCode.IsDegenerate := by
+  refine ⟨⟨0, 0, shorZCheck 0⟩, ?_, by decide, ?_⟩
+  · exact Subgroup.subset_closure (Or.inr ⟨0, rfl⟩)
+  · rw [shorCode_distance]
+    decide
+
 /-! ### The Steane seven-qubit code `⟦7,1,3⟧` -/
 
 /-- The `[7,4,3]` Hamming parity-check matrix (columns are `1..7` in binary). -/
